@@ -3,6 +3,6 @@
 .DS_Store
 *.swp
 *.orig
-*.jade
-*.less
-css/less
+node_modules/
+.ci-out/
+.lighthouseci/

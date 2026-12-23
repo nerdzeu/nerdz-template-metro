@@ -1,6 +1,24 @@
-
-<div id="main">
-  <aside id="left_col"></aside>
-  <article id="center_col"><br/>{$total_users}: {$totusers_n}<br/>{$total_posts_profiles}: {$totpostsprofiles_n}<br/>{$total_comments_profiles}: {$totcommentsprofiles_n}<br/>{$total_projects}: {$totprojects_n}<br/>{$total_posts_projects}: {$totpostsprojects_n}<br/>{$total_comments_projects}: {$totcommentsprojects_n}<br/>{$total_online_users}: {$totonlineusers_n}<br/>{$hidden_users}:  {$tothiddenusers_n}<br/><i>{$last_update}: {$lastupdate_n}</i><br/><br/></article>
-  <aside id="right_col"></aside>
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+            <dl class="facts">
+                <dt>{$total_users}</dt><dd>{$totusers_n}</dd>
+                <dt>{$total_posts_profiles}</dt><dd>{$totpostsprofiles_n}</dd>
+                <dt>{$total_comments_profiles}</dt><dd>{$totcommentsprofiles_n}</dd>
+                <dt>{$total_projects}</dt><dd>{$totprojects_n}</dd>
+                <dt>{$total_posts_projects}</dt><dd>{$totpostsprojects_n}</dd>
+                <dt>{$total_comments_projects}</dt><dd>{$totcommentsprojects_n}</dd>
+                <dt>{$total_online_users}</dt><dd>{$totonlineusers_n}</dd>
+                <dt>{$hidden_users}</dt><dd>{$tothiddenusers_n}</dd>
+                <dt>{$total_online_guests}</dt><dd>{$totonlineguests_n}</dd>
+                <dt>{$total_online_bots}</dt><dd>{$totonlinebots_n}</dd>
+            </dl>
+            {if="!empty($bots_a)"}
+            <hr />
+            <div class="title">{$list_of_bots}</div>
+            <ul class="chips">{loop="bots_a"}<li>{$value.name_n}</li>{/loop}</ul>
+            {/if}
+            <p class="small light">{$last_update}: {$lastupdate_n}</p>
+        </div>
+    </main>
 </div>

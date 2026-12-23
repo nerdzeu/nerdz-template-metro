@@ -1,56 +1,52 @@
 {
-	"css": {
-		"default": "css/main.css",
-     "faq": "css/faq.css"
-	},
-	"js": {
-		"default": [
-                "js/Nerdz.js",
-                "js/jquery.autogrow.js",
-                "js/functions.js",
-                "https://ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/jquery-ui.js",
-                "js/metro.js",
-                {
-                  "lang": [ 
-                    "LOADING", 
-                    "BACK_TO_THE_TOP", 
-                    "MORE_COMMENTS",
-                    "EVERY_COMMENT", 
-                    "NEW_MESSAGE", 
-                    "EDIT", 
-                    "PREVIEW", 
-                    "CANCEL", 
-                    "YES", 
-                    "NO", 
-                    "NERDZ_IT", 
-                    "IMG_UPLOADING", 
-                    "IMG_UPLOADING_2", 
-                    "POST_NOT_SENT", 
-                    "NEW_MESSAGES", 
-                    "NEW_NOTIFICATIONS", 
-                    "PM", 
-                    "MOTIVATION", 
-                    "ARE_YOU_SURE", 
-                    "GOTOMOBILE",
-                    "EXPAND",
-                    "FOLLOW",
-                    "UNFOLLOW"
-                  ]
-                }
-              ],
-		"home":   [
-                "js/events.js",
-                {
-                  "outputVersion": true
-                }
-              ],
-		"project": "js/events.js",
-		"profile": "js/events.js",
-		"preferences": "js/preferences.js",
-        "search": "js/search.js",
-        "reset": "js/reset.js"
-	},
-	"langs": {
-			"default": "langs/%lang%/json/default.json"
-	}
+    /*
+     * template.values - define here the JS/CSS files for your template
+     * This is just plain JSON (with the support of comments).
+     */
+    // CSS section
+    "css": {
+        "default": "css/metro.css"
+    },
+    // JS section
+    "js": {
+        "default": [
+            "js/default.js",
+            "js/metro.js",
+            "js/jquery.caret.js",
+            "js/jquery.atwho.js",
+            "js/jquery.unveil.js", {
+                "lang": [ "LOADING", "EXPAND", "OPEN", "CLOSE", "EDIT", "MESSAGE_NOT_SENT", "ARE_YOU_SURE", "FORMATTING",
+                    "UPLOAD", "UPLOADING", "PROCESSING", "ERROR", "MEDIA_TOO_LARGE", "MEDIA_DISABLED", "MEDIA_WAIT_UPLOADS" ]
+            }
+        ],
+        "index": [
+            "https://cdnjs.cloudflare.com/ajax/libs/jstimezonedetect/1.0.4/jstz.min.js",
+            "js/index.js"
+        ],
+        "home": [ "js/home.js", {
+            "lang": [ "HIDDEN_POSTS", "EXPAND", "HIDE" ]
+        } ],
+        "preferences": "js/preferences.js",
+        "profile": [ "js/profile.js", {
+            "lang": [ "MOTIVATION", "COPY_LINK", "COPIED", "DELETE" ]
+        } ],
+        "project": "js/project.js",
+        "pm": "js/pm.js",
+        "userslist": "js/userslist.js",
+        "projectslist": "js/projectslist.js",
+        "bookmarks": "js/bookmarks.js",
+        "reset": [ "js/reset.js", {
+            "lang": [ "PASSWORDS_DO_NOT_MATCH" ]
+        } ],
+        "share": "js/share.js",
+        "verify": "js/verify.js",
+        "unsubscribe": "js/unsubscribe.js",
+        "search": [ "js/search.js", {
+            "lang": [ "ERROR" ]
+        } ]
+    },
+    // LANGS section - accepts only "default": "path/%lang%/path/to/file.json" where %lang% will be replaced with each available language.
+    "langs": {
+        "default": "langs/%lang%/json/default.json"
+    }
 }

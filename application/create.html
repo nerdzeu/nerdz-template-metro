@@ -1,0 +1,58 @@
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+            <p class="light">Complete the form below to create your application. Please note that you can't change these details in future!</p>
+            <form id="create" class="form-grid">
+            <label for="app-name">Application ({$name})</label>
+            <div>
+                <input type="text" id="app-name" name="name" required />
+            </div>
+            <label for="app-description">{$description}</label>
+            <div>
+                <textarea id="app-description" name="description" rows="6"></textarea>
+            </div>
+            <label for="app-redirect">Redirect URI</label>
+            <div>
+                <input type="url" id="app-redirect" name="redirect_uri" />
+            </div>
+            <span class="label">Type</span>
+            <div>
+                <div class="stack">
+                    <label class="check"><input type="radio" name="client_type" value="confidential" checked /> <b>Server</b>: a confidential client, it gets a secret</label>
+                    <label class="check"><input type="radio" name="client_type" value="public" /> <b>Mobile, desktop or browser app</b>: a public client, it has no secret and must use PKCE</label>
+                </div>
+            </div>
+            <span class="label">Scope</span>
+            <div>
+                <div class="stack">{loop="scopes_a"}<label class="check"><input type="checkbox" name="scopes[]" value="{$key}" /> <b>{$key}</b> {$value}</label>{/loop}</div>
+            </div>
+            <label for="app-captcha">{$captcha}</label>
+            <div>
+                <div class="captcha-row">
+                    <img alt="captcha" id="captcha" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#" width="90" height="30" />
+                    <button type="button" class="linkbtn" onclick="N.reloadCaptcha()">{$reload_captcha}</button>
+                </div>
+                <input type="text" id="app-captcha" name="captcha" autocomplete="off" required />
+            </div>
+            <span></span>
+            <div><button type="submit">{$create}</button></div>
+            <div class="full error" id="err" role="status"></div>
+            </form>
+        </div>
+    </main>
+</div>
+<script>
+$(document).ready(function() {
+    $("#create").on("submit", function(e) {
+        e.preventDefault();
+        N.json.createApplication($(this).serialize(), function(d) {
+            $("#err").html(d.message);
+            if (d.status == "ok") {
+                setTimeout(function() {
+                    location.href = "/preferences.php";
+                }, 1500);
+            }
+        });
+    });
+});
+</script>

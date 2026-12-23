@@ -1,26 +1,12 @@
-<div class="grid fluid">
-  <hr />
-  <div class="row">
-    <div class="span4 offset4">
-      {$projects_descr}
-    </div>
-    <span class="span1">
-      <button onclick="location.href='/project.php'">{$create}</button>
-    </span>
-  </div>
-  <br />
-  <hr />
-  <div id="cont">
-    <div class="center">{$project_list}</div>
+<div class="page-head">
+    <p class="light">{$projects_descr}</p>
+    <a class="button" href="/project.php">{$create}</a>
+</div>
+<div id="cont">
+    <div class="title">{$project_list}</div>
+    <ul class="item-list">
     {loop="myprojects_a"}
-      <div class="row thin">
-        <div class="span3 offset4">
-          <a href="/{$value.name4link_n}">{$value.name_n}</a>
-        </div>
-        <button class="manage" data-id="{$value.id_n}" class="span1">{$manage}</button>
-      </div>
-    {else}
-      You don't have any project
+        <li><a href="/{$value.name4link_n}">{$value.name_n}</a><button type="button" class="manageproject" data-id="{$value.id_n}">{$manage}</button></li>
     {/loop}
-  </div>
+    </ul>
 </div>

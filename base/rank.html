@@ -1,25 +1,25 @@
-
-<div id="main">
-  <aside id="left_col"></aside>
-  <article id="center_col">
-    <div class="row">
-      <div id="id" class="span2 pointer bolder">{$position}</div>
-      <div id="name" class="span3 pointer bolder">{$username}</div>
-      <div id="description" class="span3 pointer bolder">{$comments}</div>{if="!$monthly_b"}
-      <div class="span3 bolder">{$stupid_stuff}</div>{/if}
-    </div>
-    <div class="row thin">
-      <hr/>
-    </div>{loop="list_a"}
-    <div class="row thin">
-      <div class="span2">{$value.position_n}</div>
-      <div class="span3"><a href="{$value.username4link_n}" class="board">{$value.username_n}</a></div>
-      <div class="span3">{$value.comments_n}</div>{if="!$monthly_b"}
-      <div class="span3 bolder">{$value.stupidstuff_n}</div>{/if}
-    </div>{/loop}
-    <div class="row">
-      <div class="span2 offset5"></div>
-    </div>
-  </article>
-  <aside id="right_col"></aside>
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card table-card">
+            <table class="list">
+                <thead><tr>
+                    <th>{$position}</th>
+                    <th>{$username}</th>
+                    <th>{$comments}</th>
+                    {if="!$monthly_b"}<th>{$rank}</th>{/if}
+                </tr></thead>
+                <tbody>
+                {loop="list_a"}
+                <tr>
+                    <td>{$value.position_n}</td>
+                    <td><a href="/{$value.username4link_n}">{$value.username_n}</a></td>
+                    <td>{$value.comments_n}</td>
+                    {if="!$monthly_b"}<td>{$value.rank_n}</td>{/if}
+                </tr>
+                {/loop}
+                </tbody>
+            </table>
+        </div>
+        <p class="small light">{$last_update}: {$lastupdate_n}</p>
+    </main>
 </div>

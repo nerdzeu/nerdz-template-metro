@@ -1,9 +1,6 @@
-
-<div id="main">
-  <aside id="left_col"></aside>
-  <article id="center_col">
-    <div style="background-color: #AFAFAF; overflow: hidden; border: 1px solid #000; font-size: 20px; border-radius: 2px; text-align: center; font-weight: bold; color: #000;" class="span10 offset1"><i class="icon-direction"></i>{$post_not_found}!<i class="icon-shit"></i></div>
-    <div style="width: 486px; margin: 20px auto;">{$banners_a.468x60}</div>
-  </article>
-  <aside id="right_col">{$banners_a.120x600}</aside>
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card notice center-text">{$post_not_found}</div>
+        {if="!empty($banners_a.468x60)"}<div>{$banners_a.468x60}</div>{/if}
+    </main>
 </div>

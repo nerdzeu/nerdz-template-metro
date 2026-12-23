@@ -1,17 +1,22 @@
-<div id="main">
-    <aside id="left_col">
-        <p>{$reset_descr}</p>
-    </aside>
-    <article id="center_col">
-        <form id="resfrm">{$email}:<br/>
-            <input id="mait" type="text" name="email"/><br/>{$captcha}:<br/>
-            <div><img id="captcha" alt="" style="border: 1px solid #FFF; width: 90px; height: 30px;"/><span onclick="N.reloadCaptcha()" style="font-size: 6pt; cursor: pointer;">{$reload_captcha}</span></div>
-            <div></div>
-            <input type="text" name="captcha"/><br/>
-            <input type="submit" value="{$send}"/>
-        </form>
-    </article>
-    <aside id="right_col">
-        <div id="error" class="error"></div>
-    </aside>
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+            <p class="light">{$reset_descr}</p>
+            <form id="resfrm" class="form-grid">
+                <label for="mait">{$email}</label>
+                <input type="email" name="email" id="mait" autocomplete="email" />
+                <label for="reset-captcha">{$captcha}</label>
+                <div>
+                    <div class="captcha-row">
+                        <img alt="captcha" id="captcha" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7#" width="90" height="30" />
+                        <button type="button" class="linkbtn" onclick="N.reloadCaptcha()">{$reload_captcha}</button>
+                    </div>
+                    <input type="text" id="reset-captcha" name="captcha" autocomplete="off" />
+                </div>
+                <span></span>
+                <div><input type="submit" value="{$send}" /></div>
+                <div class="full"><div class="error" id="error"></div></div>
+            </form>
+        </div>
+    </main>
 </div>

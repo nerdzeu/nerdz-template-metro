@@ -1,13 +1,42 @@
-<hr />
-<form id="themesfrm" class="center">
-    {$themes_descr}&nbsp;
-    {if="$mobile_b"}[mobile]{else}[Desktop]{/if}<br />
-    <select name="theme">
-    {loop="themes_a"}
-        <option value="{$value.tplno_n}" {if="$value.tplno_n == $mytplno_n"} selected {/if}>{$value.tplname_n}</option>
-    {/loop}
-    </select>&nbsp;&nbsp;
-    <input type="submit" value="{$edit}" />&nbsp;
+<form id="themesfrm" class="form-grid">
+    <label for="themes-select">{$themes} {if="$mobile_b"}(mobile){else}(desktop){/if}</label>
+    <div class="inline">
+        <select name="theme" id="themes-select">
+        {loop="themes_a"}
+            <option value="{$value.tplno_n}" {if="$value.tplno_n == $mytplno_n"} selected {/if}>{$value.tplname_n}</option>
+        {/loop}
+        </select>
+        <input type="submit" value="{$edit}" />
+    </div>
     <input type="hidden" name="tok" value="{$tok_n}" />
+    <p class="full small light">{$themes_descr}</p>
 </form>
-<br /><br />
+<hr />
+<div class="form-grid">
+    <span class="label">{$theme}</span>
+    <div>
+        <div class="tile-picker" role="group" data-pick="theme" data-res="#metro-theme-res" aria-label="{$theme}" data-label-dark="{$theme_dark}" data-label-light="{$theme_light}" data-label-black="{$theme_black}" data-label-pure="{$theme_pure}"></div>
+        <p id="metro-theme-res" class="small light" hidden></p>
+    </div>
+    <span class="label">{$color}</span>
+    <div>
+        <div class="tile-picker" role="group" data-pick="accent" data-res="#metro-accent-res" aria-label="{$color}"></div>
+        <p id="metro-accent-res" class="small light" hidden></p>
+    </div>
+    <span class="label">{$fixed_header}</span>
+    <div>
+        <label class="check"><input type="checkbox" id="metro-fixed-header" /> {$fixed_header_hint}</label>
+        <p id="metro-fixed-header-res" class="small light" hidden></p>
+    </div>
+    <span class="label">{$compact_mode}</span>
+    <div>
+        <label class="check"><input type="checkbox" id="metro-compact" /> {$compact_mode_hint}</label>
+        <p id="metro-compact-res" class="small light" hidden></p>
+    </div>
+    <span class="label">{$browser_notifications}</span>
+    <div>
+        <label class="check"><input type="checkbox" id="metro-desktop-notify" /> {$browser_notifications_hint}</label>
+        <p id="metro-desktop-notify-res" class="small light" data-denied="{$browser_notifications_denied}" data-unsupported="{$browser_notifications_unsupported}" hidden></p>
+    </div>
+</div>
+<script>NerdzMetro.renderPickers(document.getElementById("content")); NerdzMetro.initDesktopNotifyToggle();</script>

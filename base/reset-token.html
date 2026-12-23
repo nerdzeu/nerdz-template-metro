@@ -1,0 +1,19 @@
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+            <h1>{$welcome} {$username_n}</h1>
+            <p class="light">{$reset_your_password}</p>
+            <form id="restokfrm" class="form-grid">
+                <label for="password">{$password}</label>
+                <input type="password" name="password" id="password" autocomplete="new-password" />
+                <label for="password-check">{$verify_password}</label>
+                <input type="password" name="password-check" id="password-check" autocomplete="new-password" />
+                <input type="hidden" name="token" value="{$resettoken_n}" />
+                <input type="hidden" name="key" value="{$resetkey_n}" />
+                <span></span>
+                <div><input type="submit" value="{$send}" /></div>
+                <div class="full"><div class="error" id="error"></div></div>
+            </form>
+        </div>
+    </main>
+</div>

@@ -1,179 +1,62 @@
+<header id="site_title"{if="$logged_b"} data-me="{$myusername_n}" data-tok="{$tok_n}" data-notify-text="{$new_notifications_count}" data-pm-text="{$new_pms_count}" data-notify-ask="{$browser_notifications_ask}" data-notify-enable="{$browser_notifications_enable}" data-notify-later="{$browser_notifications_later}"{/if}>
+    <div class="topbar-inner">
+        {if="$logged_b"}
+        <button type="button" class="iconbtn menu-toggle" aria-label="{$menu}" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        {/if}
+        <div id="title_left">
+            <a href="/home.php" accesskey="h" class="brand">NERDZ</a>
+            {if="$logged_b"}
+            <div class="usermenu">
+                <button type="button" class="usermenu-toggle" aria-expanded="false" aria-controls="usermenu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                    <span class="label">{$welcome}, {$myusername_n}</span>
+                    <span class="caret" aria-hidden="true"></span>
+                </button>
+                <div id="usermenu" class="usermenu-panel" hidden>
+                    <a href="/{$myusername4link_n}" accesskey="p">{$profile}</a>
+                    <a href="/preferences.php" accesskey="z">{$preferences}</a>
+                    <div class="usermenu-section">{$theme}</div>
+                    <div class="tile-picker" role="group" data-pick="theme" aria-label="{$theme}" data-label-dark="{$theme_dark}" data-label-light="{$theme_light}" data-label-black="{$theme_black}" data-label-pure="{$theme_pure}"></div>
+                    <div class="usermenu-section">{$color}</div>
+                    <div class="tile-picker" role="group" data-pick="accent" aria-label="{$color}"></div>
+                    <a href="/" id="logout" data-tok="{$tok_n}">{$logout}</a>
+                </div>
+            </div>
+            {/if}
+        </div>
+        {if="$logged_b"}
+        <form id="footersearch" class="topbar-search" role="search">
+            <input type="search" name="q" placeholder="{$search}" aria-label="{$search}" />
+            <button type="submit" class="sr-only">{$search}</button>
+        </form>
+        {/if}
+        <div id="title_right">
+            <nav aria-label="{$menu}">
 {if="$logged_b"}
-<header id="site_title" class="navigation-bar">
-  <nav class="navigation-bar-content"><a href="/" accesskey="h" class="element">
-      <h3 style="margin: 0px; padding: 2px;line-height:12px;color: inherit">NERDZ</h3></a>
-    <div class="element-divider"></div>
-    <div style="cursor: pointer" class="element"><a id="welcome" class="dropdown-toggle">{$welcome}, {$myusername_n}</a>
-      <ul data-role="dropdown" class="dropdown-menu">
-        <li><a href="/{$myusername4link_n}" accesskey="p"><i class="icon-user"></i>&nbsp;{$profile}</a></li>
-        <li><a href="/preferences.php" accesskey="z"><i class="icon-wrench"></i>&nbsp;{$preferences}</a></li>
-        <li><a href="#" class="dropdown-toggle"><i class="icon-cog"></i>&nbsp;{$preferences} Metro</a>
-          <ul id="pref-metro" data-role="dropdown" data-pos="right" class="dropdown-menu">
-            <li><i class="icon-ruler">{$theme} </i><br/><span id="theme-switcher">
-                <div id="dark" style="background-color:#3d3d3d" title="Metro Dark" class="tile tiny"></div>
-                <div id="light" style="background-color:#ddd" title="Metro Light" class="tile tiny"></div>
-                <div id="black" style="background-color:#000" title="Metro Black" class="tile tiny"></div>
-                <div id="pure" style="background-color:rgba(45, 173, 237, 0.6)" title="Metro Pure" class="tile tiny"></div></span><br style="clear:both"/></li>
-            <li class="input-control switch">
-              <label><i class="icon-code"></i>{$CODE_THEME} &nbsp; <i title="dark" class="icon-lamp"></i>
-                <input id="theme-code-switcher" type="checkbox"/><span class="check"></span><i title="light" class="icon-lamp-2"></i>
-              </label>
-            </li>
-            <li><i class="icon-brush">{$color} </i><br/><span id="color-switcher"></span><br style="clear:both"/></li>
-            <li class="input-control switch">
-              <label><i class="icon-alarm-2">{$notifications}&nbsp;&nbsp;</i>
-                <input id="metro-notify" type="checkbox"/><span class="check"></span>
-              </label>
-            </li>
-            <li class="input-control switch">
-              <label><i class="icon-move-vertical">&nbsp;&nbsp;Fixed Header&nbsp;&nbsp;</i>
-                <input id="metro-header" type="checkbox"/><span class="check"></span>
-              </label>
-            </li>
-            <li class="input-control switch">
-              <label><i class="icon-download-2">&nbsp;&nbsp;Footer&nbsp;&nbsp;</i>
-                <input id="metro-footer" type="checkbox"/><span class="check"></span>
-              </label>
-            </li>
-            <li class="input-control switch"><i id="tagpanel-custom" style="float: right" class="icon-tools"></i>
-              <label><i class="icon-code">TagPanel  &nbsp;&nbsp;</i>
-                <input id="metro-tagpanel" type="checkbox"/><span class="check"></span>
-              </label>
-            </li>
-            <li id="metro-info"><i class="icon-info">{$informations}</i></li>
-            <li onclick="window.open('http://github.com/DrJest/nerdz-template-metro')"><i class="icon-github-2">GitHub</i></li>
-          </ul>
-        </li>
-        <li><a id="logout" href="/" data-tok="{$tok_n}"><i class="icon-exit"></i>&nbsp;{$logout}</a></li>
-      </ul>
-    </div><a id="gotopm" style="padding-left:30px; padding-right: 30px" href="/pm.php" accesskey="m" class="element place-right"><i id="pmcounter" title="{$pm}" accesskey="q" class="icon-mail"></i></a>
-    <div class="element-divider place-right"></div>
-    <div class="element place-right"><a href="#" class="dropdown-toggle"><i id="feeds" class="icon-feed">RSS</i></a>
-      <ul data-role="dropdown" data-pos="left" style="z-index: 1001; min-width: 140px;" class="dropdown-menu">
-        <li><a href="/feed.php" target="_blank"><i title="Feed Posts" class="icon-user">{$users}</i></a></li>
-        <li><a href="/feed.php?project=1" target="_blank"><i title="Feed Projects" class="icon-user">{$projects}</i></a></li>
-      </ul>
+                <button type="button" class="iconbtn search-toggle" aria-label="{$search}" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                </button>
+                <button type="button" class="iconbtn notifybtn" title="{$notifications}" aria-label="{$notifications}" accesskey="x">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+                    <span id="notifycounter" class="badge"></span>
+                </button>
+                <a href="/pm.php" accesskey="m" id="gotopm" class="iconbtn" title="{$pm}" aria-label="{$pm}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg>
+                    <span id="pmcounter" class="badge" accesskey="q"></span>
+                </a>
+                <a href="/NERDZilla:" class="iconbtn bugbtn" title="{$bug_title}" aria-label="{$bug_title}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/><rect x="6.5" y="7.5" width="11" height="13" rx="5.5"/><path d="M12 11v9.5M6.5 13H3m18 0h-3.5M7 17.5l-3 2m13-2 3 2M7 9.5 4 7.5m13 2 3-2"/></svg>
+                </a>
+{else}
+    {if="$position_n != 'login'"}
+                <button type="button" class="btn btn-primary login-toggle" aria-expanded="false">{$login}</button>
+                {include="common/login"}
+    {/if}
+{/if}
+            </nav>
+        </div>
     </div>
-  </nav>
-</header>{else}
-<nav id="site_title" class="navigation-bar">
-  <nav class="navigation-bar-content"><a href="/" accesskey="h" class="element">
-      <h3 style="margin: 0px; padding: 2px;line-height:12px">NERDZ</h3></a>
-    <div class="element-divider"></div>
-    <div class="element">{$welcome}, guest</div><a id="login" href="#" class="element place-right">{$login}</a>
-  </nav>
-</nav>
-<script>
-  var loginForm =  '<form id="loginfrm">'+
-                   '  <label>{$username}</label>'+
-                   '  <input type="text" name="username" required>'+
-                   '  <label>{$password}</label>'+
-                   '  <input type="password" name="password" required> <br />'+
-                   '  <div class="input-control checkbox">'+
-                   '    <label>'+
-                   '      <input type="checkbox" name="setcookie" checked="checked">'+
-                   '      <span class="check"></span>{$remember_me}'+
-                   '    </label>'+
-                   '  </div>'+
-                   '  <div class="input-control checkbox">'+
-                   '    <label>'+
-                   '      <input type="checkbox" name="offline" >'+
-                   '      <span class="check"></span>{$hide_status}'+
-                   '    </label>'+
-                   '  </div>'+
-                   '  <div class="center">'+
-                   '    <input type="submit" class="button primary" id="loginbtn" value="{$login}" />'+
-                   '  </div>'+
-                   '  <input type="hidden" value="{$tok_n}" name="tok" /><br />'+
-                   '  <div class="center"><a href="/reset.php" id="forgot">{$FORGOT_PASSWORD}</a><br /><br /><br/></div>'+
-                   '</form>';
-  var resetForm =  '<form id="resfrm" style="width:200px!important">'+
-                   '  {$reset_descr}'+
-                   '  <div class="input-control text"><label>{$email}</label>'+
-                   '  <input type="text" name="email" id="mait" /></div>'+
-                   '  <label>{$captcha}</label>'+
-                   '  <div>'+
-                   '    <img alt="" id="captcha" />'+
-                   '     &nbsp;&nbsp;<span onclick="N.reloadCaptcha()" style="font-size:6pt; cursor: pointer">{$reload_captcha}</span>'+
-                   '  </div>'+
-                   '  <div class="input-control text"><input type="text" name="captcha" /></div>'+
-                   '  <input type="submit" id="resetbtn" value="{$send}" /><br/>'+
-                   '  <a class="back bolder" href="#login"> <- BACK </a>'+
-                   '</form>';
-  $("#login").on('click', function(e){
-    e.preventDefault();
-    if(location.hash!=="#reset") 
-      location.hash = "login";
-    var html = $("#regfrm").html();
-    $.Dialog({
-      overlay: true,
-      shadow: true,
-      flat: true,
-      icon: '<i class="icon-key"></i>',
-      title: '{$login}',
-      padding: 30,
-      content: '',
-      onShow: function(_dialog){
-        var content = _dialog.children('.content');
-        $.Dialog.content(loginForm);
-        content.on("click", "#forgot", function(e) {
-          $("#regfrm").html('');
-          e.preventDefault();
-          $.Dialog.content(resetForm);
-          N.reloadCaptcha();
-        }).on("click",".back", function() {
-          $.Dialog.content(loginForm);
-          $("#regfrm").html(html); 
-        });
-        if(location.hash==="#reset") $("#forgot").click();
-      },
-      onClose: function() { location.hash=""; $("#regfrm").html(html); }
-    });
-  });
-  $(document).on('submit',"#loginfrm",function(event) {
-      event.preventDefault();
-      var t = $("#loginbtn");
-      N.json.login($(this).serialize(), function(r) {
-          var tmp = t.val();
-          if(r.status == 'ok')
-          {
-              t.val(r.message.replace("<br />","\n"));
-              setTimeout(function() {
-                  document.location.reload();
-              },1500);
-          }
-          else
-          {
-              t.val(r.message);
-              setTimeout(function() {
-                  t.val(tmp);
-              },1500);
-          }
-      });
-  }).on('submit','#resfrm',function(e) {
-      e.preventDefault();
-      t = $("#resetbtn");
-      var tmp = t.val();
-      t.text(N.getLangData().LOADING);
-      N.json.resetPassword($(this).serialize(), function(r) {
-          N.reloadCaptcha();
-          if(r.status == 'ok')
-          {
-              $(".content").html(loginForm);
-              var login = $("#loginbtn").val();
-              $("#loginbtn").val(r.message.replace("<br />","\n"));
-              setTimeout(function() {
-                $("#loginbtn").val(login);
-              },1500);
-          }
-          else
-          {
-              t.val(r.message);
-              setTimeout(function() {
-                  t.val(tmp);
-              },1500);
-          }
-      });
-  });
-  if(location.hash==="#reset" || location.hash==="#login") $("#login").click();
-</script>{/if}
+</header>
+<div id="loadtxt" hidden></div>

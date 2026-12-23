@@ -1,0 +1,13 @@
+<form id="loginfrm" data-querystring="{if="isset($querystring_n)"}{$querystring_n}{/if}">
+    <div class="login-fields">
+        <input type="text" name="username" placeholder="{$username} / ID / {$email}" aria-label="{$username}" autocomplete="username" required />
+        <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required />
+    </div>
+    <input type="submit" value="{$login}" />
+    <input type="hidden" value="{$tok_n}" name="tok" />
+    <div class="login-options">
+        <label><input type="checkbox" name="setcookie" id="remember" checked="checked" />{$remember_me}</label>
+        <label><input type="checkbox" name="offline" id="markoffline" />{$hide_status}</label>
+        <a href="/reset.php">{$forgot_password}</a>
+    </div>
+</form>

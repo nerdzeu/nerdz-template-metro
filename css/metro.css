@@ -1,0 +1,2867 @@
+/*
+ * NERDZ Metro - stylesheet.
+ *
+ * The flat, square look of the Windows 8 "Metro" design: a dark navigation bar, tiles,
+ * light Segoe UI type and one accent colour.
+ *
+ * Design tokens first: every colour used below comes from these variables.
+ * js/metro.js sets, on <html>:
+ *   data-theme   dark (default) | light | black | pure      (Settings > Themes, header menu)
+ *   data-accent  cyan (default) | cobalt | teal | emerald | lime | amber | orange | red |
+ *                magenta | violet | steel
+ *   data-header  fixed: the navigation bar stays on top while scrolling
+ *   data-density compact: about 20% less space around everything
+ * Each accent has a vivid colour for fills and borders (--accent), a lighter one for text on
+ * the dark themes and a darker one for text on the light ones and under white text, so that
+ * every text keeps a contrast of at least 4.5:1.
+ */
+:root {
+    /* accent: cyan */
+    --acc: #1ba1e2;
+    --acc-hi: #86cdf0;
+    --acc-lo: #126d9a;
+
+    /* theme: dark */
+    --bg: #3e3e3e;
+    --surface: #4a4a4a;
+    --surface-2: #545454;
+    --border: #5c5c5c;
+    --text: #f0f0f0;
+    --muted: #c8c8c8;
+    --bar: #333;
+    --bar-text: #fff;
+    --bar-hover: #474747;
+    --link: var(--acc-hi);
+    --good: #8fd16a;
+    --bad: #ff9b8f;
+    --on-bad: #1d1d1d;
+    --code-str: #a6e27a;
+    --code-kwd: #f4a6ff;
+    --code-typ: #ffc27a;
+    --code-lit: #8fd8ff;
+    --code-atn: #ffd76a;
+    --code-dec: #ffa6c9;
+    --news: #f0a30a;
+    --quote-bg: #424242;
+    --code-bg: #383838;
+    --shadow: none;
+    --accent: var(--acc);
+    --accent-fill: var(--acc-lo);
+    --accent-soft: color-mix(in srgb, var(--acc) 16%, transparent);
+    --on-accent: #fff;
+    --topbar-h: 48px;
+
+    /* spacing scale: compact mode (Settings > Themes) shrinks every padding, margin and gap */
+    --sp: 1;
+    --font: "Segoe UI", "Open Sans", system-ui, -apple-system, roboto, "Helvetica Neue", arial, "Noto Sans", sans-serif;
+    --font-light: "Segoe UI Light", "Segoe UI", "Open Sans", system-ui, -apple-system, roboto, "Helvetica Neue", arial, sans-serif;
+    --mono: consolas, ui-monospace, sfmono-regular, "SF Mono", menlo, "Liberation Mono", monospace;
+
+    color-scheme: dark;
+}
+
+html[data-theme="black"] {
+    --bg: #000;
+    --surface: #141414;
+    --surface-2: #222;
+    --border: #2e2e2e;
+    --text: #eee;
+    --muted: #aaa;
+    --bar: #1d1d1d;
+    --bar-hover: #333;
+    --quote-bg: #1a1a1a;
+    --code-bg: #0a0a0a;
+}
+
+html[data-theme="light"], html[data-theme="pure"] {
+    --bg: #fff;
+    --surface: #f2f2f2;
+    --surface-2: #e8e8e8;
+    --border: #dadada;
+    --text: #1d1d1d;
+    --muted: #595959;
+    --link: var(--acc-lo);
+    --good: #1e7d16;
+    --bad: #c41100;
+    --on-bad: #fff;
+    --code-str: #1e7d16;
+    --code-kwd: #8a00c2;
+    --code-typ: #a64600;
+    --code-lit: #0b6a96;
+    --code-atn: #7a5600;
+    --code-dec: #b0005d;
+    --news: #895d06;
+    --quote-bg: #fff;
+    --code-bg: #fafafa;
+
+    color-scheme: light;
+}
+
+/* pure: the light theme, with the navigation bar and the panels in the accent colour */
+html[data-theme="pure"] {
+    --bar: var(--acc-lo);
+    --bar-hover: color-mix(in srgb, var(--acc-lo) 72%, #000);
+    --surface: color-mix(in srgb, var(--acc) 7%, #fff);
+    --surface-2: color-mix(in srgb, var(--acc) 13%, #fff);
+    --border: color-mix(in srgb, var(--acc) 30%, #fff);
+}
+
+html[data-accent="cobalt"] { --acc: #0050ef; --acc-hi: #abc5fa; --acc-lo: #0050ef; }
+html[data-accent="teal"] { --acc: #00aba9; --acc-hi: #7ad3d2; --acc-lo: #007371; }
+html[data-accent="emerald"] { --acc: #008a00; --acc-hi: #9cd19c; --acc-lo: #007800; }
+html[data-accent="lime"] { --acc: #a4c400; --acc-hi: #b6d033; --acc-lo: #5c6e00; }
+html[data-accent="amber"] { --acc: #f0a30a; --acc-hi: #f4bb4a; --acc-lo: #895d06; }
+html[data-accent="orange"] { --acc: #fa6800; --acc-hi: #fdb582; --acc-lo: #ac4800; }
+html[data-accent="red"] { --acc: #e51400; --acc-hi: #f7b4ad; --acc-lo: #ce1200; }
+html[data-accent="magenta"] { --acc: #d80073; --acc-hi: #f3b3d5; --acc-lo: #c9006b; }
+html[data-accent="violet"] { --acc: #a0f; --acc-hi: #e5b0ff; --acc-lo: #9e00ed; }
+html[data-accent="steel"] { --acc: #647687; --acc-hi: #bec5cd; --acc-lo: #596978; }
+
+/* compact mode (Settings > Themes): about 20% less space around everything */
+html[data-density="compact"] {
+    --sp: .8;
+}
+
+/* ------------------------------------------------------------------ base */
+html {
+    box-sizing: border-box;
+    text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+html, body, #body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.55 var(--font);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: anywhere;
+}
+
+/* default.js appends a stray <br /> to body */
+body > br {
+    display: none;
+}
+
+#body {
+    display: flex;
+    flex-direction: column;
+}
+
+a, a:link, a:visited, .atilda, .showcomments {
+    color: var(--link);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+img {
+    border: 0;
+    max-width: 100%;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: calc(12px * var(--sp)) 0;
+}
+
+/* Metro: headings in light type */
+h1, h2, h3 {
+    line-height: 1.25;
+    font-family: var(--font-light);
+    font-weight: 300;
+    letter-spacing: 0;
+}
+
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+
+ul, ol {
+    padding-left: 1.2em;
+}
+
+pre, code {
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+iframe {
+    max-width: 100%;
+    border: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.small { font-size: .82em; }
+.light { color: var(--muted); }
+.bold { font-weight: 600; }
+.curtext { font-style: italic; }
+.center-text { text-align: center; }
+.error { color: var(--bad); font-size: .9em; font-weight: 500; }
+.hidden { display: none; }
+
+label, .qu_ico, .imglocked, .imgunlocked, .lurk, .unlurk, .selectlang, .projlang,
+.more, .bookmark, .unbookmark, [class^="delcomment"], .vote, .oldrev, .newrev {
+    cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- forms */
+input, select, textarea, button {
+    font: inherit;
+    color: var(--text);
+}
+
+input[type="text"], input[type="password"], input[type="email"], input[type="search"],
+input[type="url"], input[type="number"], input:not([type]), select, textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: calc(7px * var(--sp)) calc(10px * var(--sp));
+    min-height: 36px;
+    max-width: 100%;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+textarea {
+    width: 100%;
+    min-height: 72px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+button, input[type="submit"], input[type="button"], input[type="reset"], a.button,
+.follow, .unfollow, #follow, #unfollow, #blacklist, #unblacklist, #profilepm, .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(6px * var(--sp));
+    min-height: 34px;
+    padding: calc(6px * var(--sp)) calc(14px * var(--sp));
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 550;
+    font-size: .92em;
+    line-height: 1.2;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s;
+}
+
+button:hover, input[type="button"]:hover, .follow:hover, .unfollow:hover, #follow:hover,
+#unfollow:hover, #blacklist:hover, #unblacklist:hover, #profilepm:hover, .btn:hover {
+    background: var(--surface-2);
+}
+
+input[type="submit"], button[type="submit"], a.button, .btn-primary, #follow, .follow {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    color: var(--on-accent);
+}
+
+input[type="submit"]:hover, .btn-primary:hover, #follow:hover, .follow:hover {
+    background: var(--accent-fill);
+    filter: brightness(1.08);
+}
+
+input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--accent);
+    width: 15px;
+    height: 15px;
+    vertical-align: -2px;
+    margin: 0 calc(4px * var(--sp)) 0 0;
+}
+
+/* -------------------------------------------------- navigation bar */
+
+/* The Metro navigation bar: dark (the accent colour on the "pure" theme) on every theme.
+   Inside it the tokens are the bar's, so inputs, buttons and the user menu follow it. */
+#site_title {
+    --text: var(--bar-text);
+    --muted: color-mix(in srgb, var(--bar-text) 88%, var(--bar));
+    --link: var(--bar-text);
+    --surface: var(--bar-hover);
+    --surface-2: var(--bar-hover);
+    --border: color-mix(in srgb, var(--bar-text) 22%, var(--bar));
+
+    position: relative;
+    z-index: 50;
+    background: var(--bar);
+    color: var(--text);
+}
+
+/* Settings > Themes > Fixed navigation bar (always on small screens: the drawer hangs from it) */
+html[data-header="fixed"] #site_title {
+    position: sticky;
+    top: 0;
+}
+
+.topbar-inner {
+    max-width: 1240px;
+    height: var(--topbar-h);
+    margin: 0 auto;
+    padding: 0 calc(16px * var(--sp)) 0 0;
+    display: flex;
+    align-items: stretch;
+    gap: calc(12px * var(--sp));
+}
+
+/* the two sides take equal shares of the free space (never less than their content),
+   so the search box is centred on the page, over the centre column */
+#title_left {
+    display: flex;
+    align-items: stretch;
+    flex: 1 0 0;
+    min-width: max-content;
+}
+
+/* NERDZ in light type, then the bar's divider */
+#title_left a.brand {
+    display: flex;
+    align-items: center;
+    padding: 0 calc(18px * var(--sp));
+    border-right: 1px solid var(--border);
+    color: var(--text);
+    font: 300 26px/1 var(--font-light);
+    letter-spacing: .01em;
+    text-decoration: none;
+}
+
+#title_left a.brand:hover {
+    background: var(--bar-hover);
+}
+
+/* version tag injected by default.js on home */
+#title_left .small a { color: var(--muted) !important; }
+
+/* the user menu: "Welcome, name" opens profile, preferences, theme, colour and logout */
+.usermenu {
+    position: relative;
+    display: flex;
+}
+
+.usermenu-toggle {
+    gap: calc(8px * var(--sp));
+    min-height: 0;
+    height: 100%;
+    padding: 0 calc(16px * var(--sp));
+    border: 0;
+    border-right: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-weight: 400;
+}
+
+.usermenu-toggle:hover, .usermenu-toggle[aria-expanded="true"] {
+    background: var(--bar-hover);
+}
+
+.usermenu-toggle svg {
+    display: none;
+    width: 20px;
+    height: 20px;
+}
+
+.usermenu-toggle .caret {
+    width: 0;
+    height: 0;
+    border: 4px solid transparent;
+    border-top-color: currentcolor;
+    border-bottom: 0;
+}
+
+.usermenu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 248px;
+    padding: calc(6px * var(--sp)) 0;
+    background: var(--bar);
+    border: 1px solid var(--border);
+    border-top: 0;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 30%);
+}
+
+.usermenu-panel[hidden] {
+    display: none;
+}
+
+.usermenu-panel > a, .usermenu-panel > a:link, .usermenu-panel > a:visited {
+    display: block;
+    padding: calc(9px * var(--sp)) calc(16px * var(--sp));
+    color: var(--text);
+}
+
+.usermenu-panel > a:hover {
+    background: var(--bar-hover);
+    text-decoration: none;
+}
+
+.usermenu-section {
+    margin-top: calc(8px * var(--sp));
+    padding: calc(6px * var(--sp)) calc(16px * var(--sp)) calc(4px * var(--sp));
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font: 300 1.05em/1.3 var(--font-light);
+}
+
+.usermenu-panel .tile-picker {
+    padding: 0 calc(16px * var(--sp)) calc(8px * var(--sp));
+}
+
+.usermenu-panel #logout {
+    margin-top: calc(6px * var(--sp));
+    border-top: 1px solid var(--border);
+}
+
+.topbar-search {
+    display: flex;
+    align-items: center;
+    flex: 0 1 480px;
+    min-width: 0;
+}
+
+.topbar-search input {
+    width: 100%;
+    background-color: var(--bar-hover);
+    border-color: transparent;
+    padding-left: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ccc' stroke-width='2' stroke-linecap='square' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 11px center;
+}
+
+.topbar-search input::placeholder {
+    color: var(--muted);
+}
+
+#title_right {
+    display: flex;
+    flex: 1 0 0;
+    justify-content: flex-end;
+    align-items: stretch;
+    min-width: max-content;
+}
+
+#title_right > nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+/* login/logout feedback replaces the nav content */
+#title_right h2 {
+    font: 300 1.05rem/1.3 var(--font-light);
+    margin: 0;
+}
+
+.iconbtn, .iconbtn:link, .iconbtn:visited {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(6px * var(--sp));
+    height: var(--topbar-h);
+    min-width: 46px;
+    padding: 0 calc(12px * var(--sp));
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    font-weight: 400;
+    font-size: .92em;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.iconbtn:hover {
+    background: var(--bar-hover);
+    text-decoration: none;
+}
+
+.iconbtn svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+
+.iconbtn .label {
+    white-space: nowrap;
+}
+
+/* counters: #pmcounter / #notifycounter content is set by the core JS (and coloured by
+   default.js: the !important keeps them in the Metro colours) */
+.badge {
+    position: absolute;
+    top: 6px;
+    right: 4px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 calc(5px * var(--sp));
+    border-radius: 0;
+    background: var(--accent-fill) !important;
+    color: var(--on-accent);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 17px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.badge:empty, .badge[data-count="0"] {
+    display: none;
+}
+
+.menu-toggle, .search-toggle, .login-toggle {
+    display: none;
+}
+
+/* logged-out login form in the bar */
+#loginfrm {
+    display: flex;
+    align-items: center;
+    gap: calc(8px * var(--sp));
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+#site_title #loginfrm {
+    align-self: center;
+}
+
+/* on the "pure" bar, which has the accent colour, the button is the other way round */
+html[data-theme="pure"] #site_title input[type="submit"], html[data-theme="pure"] #site_title .btn-primary {
+    background: var(--bar-text);
+    border-color: var(--bar-text);
+    color: var(--acc-lo);
+}
+
+#loginfrm .login-fields {
+    display: flex;
+    gap: calc(8px * var(--sp));
+}
+
+#loginfrm .login-fields input {
+    width: 170px;
+    min-height: 32px;
+    padding: calc(4px * var(--sp)) calc(10px * var(--sp));
+}
+
+#loginfrm .login-options {
+    display: none;
+    order: 3;
+    width: 100%;
+    justify-content: flex-end;
+    gap: calc(14px * var(--sp));
+    font-size: .8em;
+    color: var(--muted);
+}
+
+.login-panel-open #loginfrm .login-options,
+#loginfrm:focus-within .login-options {
+    display: flex;
+}
+
+#loginfrm .login-options label {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ------------------------------------------------------------ tiles */
+
+/* theme and accent pickers (js/metro.js fills .tile-picker with a button per choice) */
+.tile-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.tile-picker .tile, .tile-picker .tile:hover {
+    position: relative;
+    width: 34px;
+    min-width: 0;
+    height: 34px;
+    min-height: 0;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 0;
+    filter: none;
+}
+
+.tile-picker .tile:hover {
+    border-color: var(--muted);
+}
+
+/* the selected tile: an accent border and Metro's check in the corner */
+.tile-picker .tile.selected {
+    border-color: var(--text);
+}
+
+.tile-picker .tile.selected::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-top: 12px solid var(--text);
+    border-left: 12px solid transparent;
+    content: "";
+}
+
+.tile-theme[data-theme="dark"] { background: #3e3e3e; }
+.tile-theme[data-theme="light"] { background: #fff; }
+.tile-theme[data-theme="black"] { background: #000; }
+.tile-theme[data-theme="pure"] { background: linear-gradient(var(--acc) 0 30%, #fff 30%); }
+.tile-accent[data-accent="cyan"] { background: #1ba1e2; }
+.tile-accent[data-accent="cobalt"] { background: #0050ef; }
+.tile-accent[data-accent="teal"] { background: #00aba9; }
+.tile-accent[data-accent="emerald"] { background: #008a00; }
+.tile-accent[data-accent="lime"] { background: #a4c400; }
+.tile-accent[data-accent="amber"] { background: #f0a30a; }
+.tile-accent[data-accent="orange"] { background: #fa6800; }
+.tile-accent[data-accent="red"] { background: #e51400; }
+.tile-accent[data-accent="magenta"] { background: #d80073; }
+.tile-accent[data-accent="violet"] { background: #a0f; }
+.tile-accent[data-accent="steel"] { background: #647687; }
+
+/* -------------------------------------------------------------- layout */
+#main {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: calc(20px * var(--sp)) calc(16px * var(--sp)) calc(48px * var(--sp));
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) 240px;
+    grid-template-areas: "left center right";
+    gap: calc(24px * var(--sp));
+    align-items: start;
+    align-content: start;
+    flex: 1;
+
+    /* the footer starts below the fold: posts loaded over AJAX don't shift visible content */
+    min-height: calc(100vh - var(--topbar-h));
+}
+
+#left_col { grid-area: left; min-width: 0; }
+#center_col { grid-area: center; min-width: 0; }
+#right_col { grid-area: right; min-width: 0; }
+
+/* pages with a single column of content */
+#main.single {
+    grid-template-columns: minmax(0, 760px);
+    grid-template-areas: "center";
+    justify-content: center;
+}
+
+#main.wide {
+    grid-template-columns: minmax(0, 1000px);
+    grid-template-areas: "center";
+    justify-content: center;
+}
+
+/* pages with a side panel and content (profile, project, register, ...) */
+#main.split {
+    grid-template-columns: 260px minmax(0, 1fr) 260px;
+}
+
+#left_col.sticky, #right_col.sticky {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+/* under the fixed navigation bar */
+html[data-header="fixed"] #left_col.sticky, html[data-header="fixed"] #right_col.sticky {
+    top: calc(var(--topbar-h) + 20px);
+    max-height: calc(100vh - var(--topbar-h) - 40px);
+}
+
+.page {
+    width: 100%;
+}
+
+/* panels in the side columns */
+
+/* the headings of the side panels: large, light, lower case as Metro writes them */
+.title {
+    margin: calc(22px * var(--sp)) 0 calc(8px * var(--sp));
+    padding: 0 calc(10px * var(--sp));
+    color: var(--text);
+    font: 300 1.3rem/1.25 var(--font-light);
+    text-transform: lowercase;
+    cursor: default;
+}
+
+.title:first-child {
+    margin-top: 0;
+}
+
+.title a, .title a:link, .title a:visited {
+    color: inherit;
+}
+
+.box {
+    margin: 0 0 calc(8px * var(--sp));
+    padding: 0 calc(10px * var(--sp));
+}
+
+.box ul, #left_col ul, #right_col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.box li {
+    padding: calc(3px * var(--sp)) 0;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+    padding: calc(16px * var(--sp));
+}
+
+/* --------------------------------------------------------- left menu */
+#leftmenu {
+    margin-bottom: calc(8px * var(--sp));
+}
+
+#leftmenu .item {
+    display: flex;
+    align-items: center;
+    gap: calc(2px * var(--sp));
+    min-height: 38px;
+    padding: 0 calc(6px * var(--sp)) 0 calc(4px * var(--sp));
+    border-radius: 0;
+    color: var(--text);
+    font-weight: 550;
+}
+
+#leftmenu .item:hover {
+    background: var(--surface-2);
+}
+
+#leftmenu .item > a:not(.rightarrow-home, .rss) {
+    flex: 1;
+    color: var(--text);
+    padding: calc(8px * var(--sp)) calc(4px * var(--sp));
+    text-decoration: none;
+}
+
+#leftmenu .item > .label {
+    flex: 1;
+    padding: calc(8px * var(--sp)) calc(4px * var(--sp));
+}
+
+#leftmenu .item .rss {
+    display: inline-flex;
+    padding: calc(6px * var(--sp));
+    color: var(--muted);
+}
+
+#leftmenu .item .rss svg {
+    width: 15px;
+    height: 15px;
+}
+
+#leftmenu .hidden {
+    margin: calc(2px * var(--sp)) 0 calc(8px * var(--sp)) calc(30px * var(--sp));
+}
+
+#leftmenu .hidden li a, #leftmenu .hidden li {
+    display: block;
+    padding: calc(4px * var(--sp)) calc(8px * var(--sp));
+    border-radius: 0;
+    color: var(--muted);
+    font-size: .92em;
+}
+
+/* the language chosen for the posts (home.js) */
+#leftmenu .hidden li.selected {
+    color: var(--link);
+    box-shadow: inset 3px 0 var(--accent);
+}
+
+#leftmenu .hidden li:hover, #leftmenu .hidden li a:hover {
+    color: var(--text);
+    background: var(--surface-2);
+    text-decoration: none;
+}
+
+#leftmenu .hidden .sublabel {
+    padding: calc(6px * var(--sp)) calc(8px * var(--sp)) calc(2px * var(--sp));
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* chevrons: rotated by home.js (inline transform) when toggled */
+.rightarrow-home, .rightarrow, .downarrow {
+    display: inline-block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: 0 calc(9px * var(--sp)) 0 calc(8px * var(--sp));
+    border: solid var(--muted);
+    border-width: 0 1.6px 1.6px 0;
+    transform: rotate(-45deg);
+    transition: transform .15s;
+    cursor: pointer;
+}
+
+.rightarrow-home.spacer {
+    visibility: hidden;
+}
+
+.downarrow {
+    transform: rotate(45deg);
+}
+
+.trends {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 calc(4px * var(--sp));
+}
+
+.trends li {
+    display: inline-block;
+    margin: 0 calc(4px * var(--sp)) calc(6px * var(--sp)) 0;
+}
+
+.trends li a {
+    display: inline-block;
+    padding: calc(2px * var(--sp)) calc(10px * var(--sp));
+    border-radius: 0;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: .85em;
+}
+
+.trends li a:hover {
+    background: var(--accent-soft);
+    color: var(--link);
+    text-decoration: none;
+}
+
+/* following list on home */
+#rightmenu {
+    max-height: 360px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.follow-list-home {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.follow-list-item-home a.userrow {
+    display: flex;
+    align-items: center;
+    gap: calc(10px * var(--sp));
+    padding: calc(5px * var(--sp)) calc(10px * var(--sp));
+    border-radius: 0;
+    color: var(--text);
+}
+
+.follow-list-item-home a.userrow:hover {
+    background: var(--surface-2);
+    text-decoration: none;
+}
+
+.follow-list-item-home .offline {
+    color: var(--muted);
+}
+
+.follow-list-item-home .presence {
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border-radius: 0;
+    background: var(--good);
+}
+
+.follow-list-item-home .offline + .presence,
+.follow-list-item-home .presence.off {
+    background: transparent;
+}
+
+.gravatar-home, .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 0;
+    object-fit: cover;
+    background: var(--surface-2);
+    flex: none;
+}
+
+/* at.js autocompletion keeps these class names */
+.atwho-view .gravatar-home {
+    float: left;
+    margin-right: calc(8px * var(--sp));
+    width: 24px;
+    height: 24px;
+}
+
+/* -------------------------------------------------------- composer */
+#fast_nerdz {
+    margin-bottom: calc(18px * var(--sp));
+}
+
+#stdfrm, .composer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+    padding: calc(12px * var(--sp));
+}
+
+#stdfrm textarea {
+    border: 0;
+    padding: calc(4px * var(--sp)) calc(2px * var(--sp));
+    min-height: 64px;
+    box-shadow: none;
+    background: transparent;
+}
+
+#stdfrm textarea:focus {
+    box-shadow: none;
+}
+
+.composer-bar {
+    display: flex;
+    align-items: center;
+    gap: calc(8px * var(--sp));
+    flex-wrap: wrap;
+    padding-top: calc(10px * var(--sp));
+    border-top: 1px solid var(--border);
+}
+
+.composer-bar .spacer {
+    flex: 1;
+}
+
+.composer-bar select {
+    min-height: 32px;
+    padding: calc(3px * var(--sp)) calc(8px * var(--sp));
+    font-size: .88em;
+}
+
+.composer-bar .linkbtn, .composer-bar label {
+    color: var(--muted);
+    font-size: .88em;
+}
+
+.composer-bar .linkbtn:hover {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.composer-bar label {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* home.js shows/hides "ul.subnav" inside #stdfrm: there it is the options row */
+#stdfrm ul.subnav {
+    display: contents;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#stdfrm ul.subnav li {
+    display: inline-flex;
+    align-items: center;
+}
+
+#pmessage {
+    width: 100%;
+}
+
+#pmessage:empty {
+    display: none;
+}
+
+/* ------------------------------------------------------------ posts */
+#postlist {
+    display: flex;
+    flex-direction: column;
+    gap: calc(14px * var(--sp));
+}
+
+#postlist > h1, #postlist > h3, #scrtxt {
+    margin: calc(12px * var(--sp)) 0;
+    color: var(--muted);
+    font-size: .95rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+#postlist > div[id^="post"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+    padding: calc(14px * var(--sp)) calc(16px * var(--sp)) calc(10px * var(--sp));
+    min-width: 0;
+}
+
+/* header row: author => destination ... meta */
+.nerdz_from {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(2px * var(--sp)) calc(8px * var(--sp));
+    margin-bottom: calc(8px * var(--sp));
+    font-weight: 600;
+}
+
+/* the author and the destination in the accent colour, as the old Metro wrote them */
+.nerdz_from > a, .nerdz_from > a:link, .nerdz_from > a:visited {
+    color: var(--link);
+    font-weight: 400;
+}
+
+.nerdz_from .post-avatar {
+    display: flex;
+    margin-right: calc(2px * var(--sp));
+}
+
+.nerdz_from .arrow {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.nerdz_date {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(2px * var(--sp)) calc(8px * var(--sp));
+    margin-left: auto;
+    color: var(--muted);
+    font-size: .82em;
+    font-weight: 400;
+}
+
+.nerdz_date a, .nerdz_date a:link, .nerdz_date a:visited {
+    color: var(--muted);
+}
+
+.nerdz_date a:hover {
+    color: var(--link);
+}
+
+.nerdz_date .sep {
+    opacity: .5;
+}
+
+.nerdz_date img[alt] {
+    vertical-align: middle;
+}
+
+/* votes */
+.thumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(2px * var(--sp));
+}
+
+.nerdz_thumbs {
+    display: inline-flex;
+    gap: 0;
+}
+
+.nerdz_thumbs .vote {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 0;
+    color: var(--muted);
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.nerdz_thumbs .vote:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.vote.up.voted { color: var(--good) !important; }
+.vote.down.voted { color: var(--bad) !important; }
+.thumbs-counter { font-weight: 600; min-width: 1ch; text-align: right; }
+.nerdz_thumbsNumPos { color: var(--good); }
+.nerdz_thumbsNumNeg { color: var(--bad); }
+
+.revisions:empty { display: none; }
+.revisions .oldrev, .revisions .newrev { padding: 0 3px; }
+.revisions .oldrev:hover, .revisions .newrev:hover { color: var(--link); }
+
+/* closed post marker (class set on the #pid link) */
+.post_link.closed { color: var(--bad) !important; }
+
+/* message body */
+.nerdz_message, .news {
+    position: relative;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow: visible;
+}
+
+.nerdz_message > div:first-child, .news > div:first-child {
+    position: relative;
+}
+
+.nerdz_message > div.compressed, .news > div.compressed {
+    max-height: 260px;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.news {
+    padding-left: calc(12px * var(--sp));
+    border-left: 3px solid var(--news);
+}
+
+#postlist > div[id^="post"]:has(> .news) {
+    border-color: color-mix(in srgb, var(--news) 45%, var(--border));
+}
+
+/* fixHeights() prepends the "expand" link in the footer row */
+a.more {
+    display: block;
+    width: 100%;
+    margin: calc(4px * var(--sp)) 0 calc(6px * var(--sp));
+    color: var(--link);
+    font-size: .9em;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* footer row of a post */
+.post-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(4px * var(--sp));
+    margin-top: calc(10px * var(--sp));
+    padding-top: calc(8px * var(--sp));
+    border-top: 1px solid var(--border);
+    font-size: .88em;
+    clear: both;
+}
+
+.post-actions .showcomments {
+    margin-right: auto;
+    padding: calc(4px * var(--sp)) calc(8px * var(--sp)) calc(4px * var(--sp)) 0;
+    color: var(--muted);
+    font-weight: 550;
+}
+
+.post-actions .showcomments:hover {
+    color: var(--link);
+    text-decoration: none;
+}
+
+.post-actions img {
+    width: 30px;
+    height: 30px;
+    padding: calc(6px * var(--sp));
+    border-radius: 0;
+}
+
+.post-actions img:hover {
+    background: var(--surface-2);
+}
+
+/* owner menu (delete/edit/close): a small popover */
+.postmenu {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+}
+
+.nerdz_message > div:first-child:has(.postmenu), .news > div:first-child:has(.postmenu) {
+    padding-right: 26px;
+}
+
+ul.topnav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+ul.topnav > li {
+    position: relative;
+}
+
+ul.topnav .downarrow.topright {
+    display: block;
+    margin: calc(6px * var(--sp));
+}
+
+.postmenu ul.subnav {
+    display: none;
+    position: absolute;
+    top: 26px;
+    right: 0;
+    z-index: 20;
+    min-width: 160px;
+    margin: 0;
+    padding: calc(6px * var(--sp));
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+.postmenu ul.subnav li a {
+    display: block;
+    padding: calc(7px * var(--sp)) calc(10px * var(--sp));
+    border-radius: 0;
+    color: var(--text);
+    font-size: .9em;
+}
+
+.postmenu ul.subnav li a:hover {
+    background: var(--surface-2);
+    text-decoration: none;
+}
+
+.postmenu ul.subnav .rightarrow {
+    display: none;
+}
+
+/* ---------------------------------------------------------- comments */
+div[id^="commentlist"] {
+    margin-top: calc(8px * var(--sp));
+}
+
+div[id^="commentlist"]:empty {
+    display: none;
+}
+
+div[id^="commentlist"] > *:first-child {
+    margin-top: calc(6px * var(--sp));
+}
+
+.comments-nav {
+    padding: calc(6px * var(--sp)) 0;
+    font-size: .85em;
+    text-align: center;
+    color: var(--muted);
+}
+
+.singlecomment {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: calc(10px * var(--sp));
+    padding: calc(10px * var(--sp)) 0;
+    border-top: 1px solid var(--border);
+}
+
+.singlecomment > a:first-child {
+    grid-row: span 2;
+}
+
+.singlecomment .avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.singlecomment .nerdz_from {
+    margin-bottom: calc(2px * var(--sp));
+    font-size: .92em;
+}
+
+.nerdz_comments {
+    font-size: .95em;
+    line-height: 1.55;
+    min-width: 0;
+}
+
+/* search results: the comments of the post that match */
+.matched-comments {
+    margin: calc(8px * var(--sp)) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.matched-comment {
+    margin-top: calc(6px * var(--sp));
+    padding: calc(8px * var(--sp)) calc(12px * var(--sp));
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0;
+    min-width: 0;
+}
+
+.matched-comment .nerdz_from {
+    display: flex;
+    align-items: center;
+    gap: calc(6px * var(--sp));
+    margin-bottom: calc(2px * var(--sp));
+    font-size: .92em;
+}
+
+.matched-comment .avatar {
+    width: 24px;
+    height: 24px;
+}
+
+.matched-comment .nerdz_date {
+    margin-left: auto;
+}
+
+.singlecomment .nerdz_date img {
+    width: 24px;
+    height: 24px;
+    padding: calc(4px * var(--sp));
+    border-radius: 0;
+}
+
+.singlecomment .nerdz_date img:hover {
+    background: var(--surface-2);
+}
+
+.singlecomment .delcomment {
+    color: var(--muted);
+}
+
+.singlecomment .delcomment:hover {
+    color: var(--bad);
+    text-decoration: none;
+}
+
+.comment-form {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: calc(10px * var(--sp));
+    padding-top: calc(10px * var(--sp));
+    border-top: 1px solid var(--border);
+}
+
+.frmcomment textarea {
+    min-height: 44px;
+    height: 44px;
+    transition: height .15s;
+}
+
+.frmcomment textarea:focus {
+    height: 90px;
+}
+
+.frmcomment .form-actions {
+    display: flex;
+    gap: calc(6px * var(--sp));
+    margin-top: calc(6px * var(--sp));
+}
+
+.frmcomment .form-actions .spacer {
+    flex: 1;
+}
+
+.frmcomment .error:empty {
+    display: none;
+}
+
+.form-actions button, .form-actions input {
+    min-height: 30px;
+    padding: calc(4px * var(--sp)) calc(12px * var(--sp));
+}
+
+.delcommentno, .delcommentyes, #delPostOk, #delPostNo {
+    margin: 0 calc(4px * var(--sp));
+    font-weight: 600;
+}
+
+/* --------------------------------------------------- message output */
+.nerdz_message br, .nerdz_comments br {
+    clear: none;
+}
+
+/* links in running text are underlined: their colour alone does not tell them apart */
+.prose a, .biography a, .nerdz_comments a,
+.nerdz_message > div:first-child a, .news > div:first-child a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.nerdz_message > div:first-child .postmenu a, .news > div:first-child .postmenu a {
+    text-decoration: none;
+}
+
+.quote, .qu_main {
+    margin: calc(8px * var(--sp)) 0;
+    padding: calc(8px * var(--sp)) calc(12px * var(--sp));
+    background: var(--quote-bg);
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0;
+    color: var(--text);
+    overflow: hidden;
+}
+
+/* a Markdown quote (> text): its paragraphs without their outer margins, quotes in quotes
+   lighter */
+blockquote.quote > :first-child { margin-top: 0; }
+blockquote.quote > :last-child { margin-bottom: 0; }
+.quote .quote, .qu_main .quote, .quote .qu_main { border-left-color: var(--muted); }
+
+/* the core emits quote gif images and inline styles: tone them down */
+.quote > span {
+    display: none;
+}
+
+.quote > div:first-child[style] {
+    font-weight: 600 !important;
+    font-size: .9em;
+    color: var(--muted);
+}
+
+.quote blockquote {
+    margin: calc(2px * var(--sp)) 0 0 !important;
+    font-style: normal;
+}
+
+.quote > div[style*="italic"] {
+    font-style: normal !important;
+}
+
+.qu_user {
+    margin: calc(-8px * var(--sp)) calc(-12px * var(--sp)) calc(6px * var(--sp));
+    padding: calc(4px * var(--sp)) calc(12px * var(--sp));
+    background: transparent;
+    color: var(--muted);
+    font-size: .88em;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.qu_user a { color: var(--muted); }
+.qu_main-collapse { max-height: 34px; }
+
+.spoiler {
+    margin: calc(8px * var(--sp)) 0;
+    padding: calc(8px * var(--sp)) calc(12px * var(--sp));
+    background: var(--surface-2);
+    border-radius: 0;
+    color: var(--text);
+}
+
+.spoiler > span {
+    color: var(--muted);
+    font-size: .9em;
+}
+
+.spoiler hr {
+    margin: calc(8px * var(--sp)) 0;
+}
+
+.nerdz-code-wrapper {
+    display: block;
+    margin: calc(8px * var(--sp)) 0;
+    background: var(--code-bg) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+span.nerdz-code-wrapper {
+    display: inline;
+    margin: 0;
+    padding: calc(1px * var(--sp)) calc(5px * var(--sp));
+    border-radius: 0;
+}
+
+.nerdz-code-title {
+    display: flex;
+    justify-content: space-between;
+    padding: calc(6px * var(--sp)) calc(12px * var(--sp));
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font: 600 12px/1.4 var(--font);
+    text-transform: lowercase;
+}
+
+.nerdz-code-text-version {
+    font-weight: 500;
+}
+
+.nerdz-code-wrapper code.prettyprint, pre.prettyprint, .prettyprint {
+    padding: calc(10px * var(--sp)) calc(12px * var(--sp)) !important;
+    background: transparent !important;
+    border: 0 !important;
+    overflow-x: auto;
+}
+
+span.nerdz-code-wrapper code.prettyprint {
+    padding: 0 !important;
+}
+
+/* prettify tokens, readable on both schemes */
+.prettyprint .pln { color: var(--text); }
+.prettyprint .str { color: var(--code-str); }
+.prettyprint .kwd { color: var(--code-kwd); }
+.prettyprint .com { color: var(--muted); font-style: italic; }
+.prettyprint .typ { color: var(--code-typ); }
+.prettyprint .lit { color: var(--code-lit); }
+.prettyprint .pun, .prettyprint .opn, .prettyprint .clo { color: var(--muted); }
+.prettyprint .tag { color: var(--link); }
+.prettyprint .atn { color: var(--code-atn); }
+.prettyprint .atv { color: var(--code-str); }
+.prettyprint .dec, .prettyprint .var { color: var(--code-dec); }
+
+/* images and videos: thumbnails that expand on click */
+.img_frame, .yt_frame {
+    display: inline-block !important;
+    position: relative;
+    width: 160px;
+    height: 120px;
+    margin: calc(6px * var(--sp)) calc(6px * var(--sp)) 0 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    overflow: hidden;
+    vertical-align: top;
+    text-align: center;
+    cursor: zoom-in;
+}
+
+.img_frame span, .yt_frame span {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    z-index: 1;
+    padding: calc(1px * var(--sp)) calc(7px * var(--sp));
+    border-radius: 0;
+    background: rgb(0 0 0 / 55%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.img_frame img, .yt_frame img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    margin: 0 !important;
+    object-fit: cover;
+    float: none !important;
+}
+
+.img_frame.img_frame-extended {
+    display: block !important;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    background: transparent;
+    border: 0;
+    cursor: zoom-out;
+}
+
+.img_frame.img_frame-extended span {
+    display: none;
+}
+
+.img_frame.img_frame-extended img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 0;
+}
+
+.yt_frame iframe, .nerdz_message iframe {
+    max-width: 100%;
+}
+
+.gistLoad {
+    color: var(--muted);
+}
+
+/* -------------------------------------------------------- notifications */
+#notify_list {
+    position: fixed;
+    top: calc(var(--topbar-h) + 6px);
+    right: max(12px, calc((100vw - 1240px) / 2 + 12px));
+    z-index: 60;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: calc(6px * var(--sp));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+    color: var(--text);
+}
+
+#notify_list:empty {
+    display: none;
+}
+
+#notify_list .nerdz_comments, #notify_list .notification {
+    margin: 0;
+    padding: calc(9px * var(--sp)) calc(10px * var(--sp));
+    border-radius: 0;
+    font-size: .9em;
+    line-height: 1.45;
+}
+
+#notify_list .nerdz_comments:hover, #notify_list .notification:hover {
+    background: var(--surface-2);
+}
+
+#notify_list .small {
+    display: block;
+    color: var(--muted);
+}
+
+#notify_list .notification:not(.notification-empty) {
+    position: relative;
+    cursor: pointer;
+}
+
+/* unread: a dot on the right, and the text in full colour */
+#notify_list .notification.unread {
+    padding-right: 26px;
+    background: var(--accent-soft);
+}
+
+#notify_list .notification.unread::after {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    background: var(--accent);
+    border-radius: 0;
+    content: "";
+}
+
+#notify_list .notification.unread + .notification:not(.unread) {
+    margin-top: calc(6px * var(--sp));
+}
+
+#notify_list .notification-preview {
+    display: -webkit-box;
+    margin-top: calc(2px * var(--sp));
+    overflow: hidden;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+#notify_list .notification-preview b {
+    color: var(--text);
+    font-weight: 600;
+}
+
+#notify_list .notify-head {
+    display: flex;
+    justify-content: flex-end;
+    padding: calc(2px * var(--sp)) calc(6px * var(--sp)) calc(4px * var(--sp));
+}
+
+#notify_list .notification-empty,
+#notify_list .notification-empty:hover {
+    color: var(--muted);
+    background: none;
+    text-align: center;
+}
+
+#pr_lo {
+    padding: calc(8px * var(--sp));
+    color: var(--muted);
+}
+
+/* ------------------------------------------------------- profile card */
+.profile-card {
+    text-align: center;
+}
+
+.profile-card .avatar-xl {
+    display: block;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto calc(10px * var(--sp));
+    border-radius: 0;
+    object-fit: cover;
+    background: var(--surface-2);
+}
+
+.project .profile-card .avatar-xl {
+    border-radius: 0;
+}
+
+.profile-card .display-name {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.profile-card .handle {
+    color: var(--muted);
+    font-size: .92em;
+}
+
+.presence-line {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6px * var(--sp));
+    margin-top: calc(4px * var(--sp));
+    color: var(--muted);
+    font-size: .85em;
+}
+
+.presence-line .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 0;
+    background: var(--muted);
+}
+
+.presence-line .dot.on {
+    background: var(--good);
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: calc(6px * var(--sp));
+    margin: calc(14px * var(--sp)) 0 calc(4px * var(--sp));
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(4px * var(--sp));
+    margin: calc(14px * var(--sp)) 0 0;
+    padding: calc(12px * var(--sp)) 0 0;
+    border-top: 1px solid var(--border);
+}
+
+/* the counters are Metro tiles: the number large and light, the label at the bottom left */
+.profile-stats a, .profile-stats a:link, .profile-stats a:visited {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 62px;
+    padding: calc(6px * var(--sp)) calc(7px * var(--sp));
+    border-radius: 0;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    font-size: .8em;
+    text-align: left;
+    overflow-wrap: normal;
+}
+
+.profile-stats a strong {
+    font: 300 1.45rem/1.1 var(--font-light);
+}
+
+.profile-stats a[aria-current="page"] {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+}
+
+.profile-stats a:hover {
+    filter: brightness(1.12);
+    text-decoration: none;
+}
+
+dl.facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: calc(6px * var(--sp)) calc(12px * var(--sp));
+    margin: 0;
+    font-size: .9em;
+}
+
+dl.facts dt {
+    color: var(--muted);
+}
+
+dl.facts dd {
+    margin: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+dl.facts dd a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.karma-pos { color: var(--good); }
+.karma-neg { color: var(--bad); }
+
+.side-section {
+    margin-top: calc(14px * var(--sp));
+}
+
+#right_col > .side-section:first-child {
+    margin-top: 0;
+}
+
+.side-section .card {
+    padding: calc(14px * var(--sp));
+}
+
+.side-section .title {
+    margin: 0 0 calc(8px * var(--sp));
+    padding: 0;
+}
+
+.side-links a {
+    display: block;
+    padding: calc(6px * var(--sp)) calc(8px * var(--sp));
+    margin: 0 calc(-8px * var(--sp));
+    border-radius: 0;
+    color: var(--text);
+}
+
+.side-links a:hover {
+    background: var(--surface-2);
+    text-decoration: none;
+}
+
+.biography {
+    overflow: hidden;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(6px * var(--sp));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.chips li {
+    padding: calc(2px * var(--sp)) calc(10px * var(--sp));
+    border-radius: 0;
+    background: var(--surface-2);
+    font-size: .86em;
+}
+
+.extra-toggle {
+    display: none;
+}
+
+/* --------------------------------------------------------- tables, lists */
+table {
+    border-collapse: collapse;
+}
+
+.page table, table.page, table.list {
+    width: 100%;
+    margin: 0;
+}
+
+.page th, table.list th {
+    padding: calc(10px * var(--sp)) calc(12px * var(--sp));
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-align: left;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.page td, table.list td {
+    padding: calc(10px * var(--sp)) calc(12px * var(--sp));
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+table.list tr:last-child td {
+    border-bottom: 0;
+}
+
+table.list tbody tr:hover, table.list tr:hover td {
+    background: var(--surface-2);
+}
+
+th[id]:not(:empty) {
+    cursor: pointer;
+}
+
+.table-card {
+    padding: 0;
+    overflow-x: auto;
+}
+
+/* tab bars (preferences, pm) are rows of elements with ids that the JS listens to */
+.tabs {
+    display: flex;
+    gap: calc(4px * var(--sp));
+    margin: 0 0 calc(16px * var(--sp));
+    padding: calc(4px * var(--sp));
+    overflow-x: auto;
+    background: var(--surface-2);
+    border-radius: 0;
+    scrollbar-width: none;
+}
+
+.tabs > * {
+    flex: none;
+    padding: calc(7px * var(--sp)) calc(14px * var(--sp));
+    border-radius: 0;
+    color: var(--muted);
+    font-size: .9em;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tabs > *:hover {
+    color: var(--text);
+}
+
+.tabs > .active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.page-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: calc(8px * var(--sp)) calc(12px * var(--sp));
+    margin: 0 0 calc(16px * var(--sp));
+}
+
+.page-head h1 {
+    margin: 0;
+}
+
+.page-head .count {
+    color: var(--muted);
+}
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    margin: calc(18px * var(--sp)) 0;
+}
+
+/* users list / followers / members */
+.follow-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: calc(12px * var(--sp));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.follow-list-item {
+    display: flex;
+    align-items: center;
+    gap: calc(12px * var(--sp));
+    padding: calc(14px * var(--sp));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: var(--shadow);
+}
+
+.follow-list-item .gravatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 0;
+    object-fit: cover;
+    background: var(--surface-2);
+}
+
+.follow-list-container {
+    flex: 1;
+    min-width: 0;
+}
+
+.follow-list-title {
+    color: var(--text) !important;
+    font-weight: 650;
+}
+
+.follow-list-container .light {
+    font-size: .82em;
+    line-height: 1.4;
+}
+
+.follow-list-container .follow, .follow-list-container .unfollow {
+    margin-top: calc(8px * var(--sp));
+    min-height: 28px;
+    padding: calc(3px * var(--sp)) calc(12px * var(--sp));
+    font-size: .82em;
+}
+
+/* --------------------------------------------------------- simple pages */
+.prose {
+    line-height: 1.65;
+}
+
+.prose h1:first-child, .prose h2:first-child {
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: calc(12px * var(--sp)) calc(16px * var(--sp));
+    align-items: center;
+}
+
+.form-grid > label, .form-grid > .label {
+    color: var(--muted);
+    font-size: .9em;
+    font-weight: 550;
+}
+
+.form-grid input[type="text"], .form-grid input[type="password"], .form-grid input[type="email"], .form-grid input[type="url"],
+.form-grid textarea, .form-grid select.wide {
+    width: 100%;
+}
+
+.form-grid .inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(6px * var(--sp));
+    align-items: center;
+}
+
+.form-grid .full {
+    grid-column: 1 / -1;
+}
+
+/* the core's description has a line break in it */
+.create-project-descr {
+    margin-top: 0;
+    white-space: pre-line;
+}
+
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: calc(10px * var(--sp));
+}
+
+.captcha-row img {
+    border-radius: 0;
+    border: 1px solid var(--border);
+}
+
+.notice {
+    padding: calc(10px * var(--sp)) calc(14px * var(--sp));
+    border-radius: 0;
+    background: var(--surface-2);
+}
+
+.ok {
+    color: var(--good);
+}
+
+/* preferences content loaded by ajax: older markup uses tables, keep them tidy */
+#content table:not(.list) td {
+    padding: calc(6px * var(--sp)) calc(8px * var(--sp)) calc(6px * var(--sp)) 0;
+    vertical-align: middle;
+}
+
+#content > hr:first-child {
+    display: none;
+}
+
+#content textarea {
+    width: 100%;
+}
+
+#res:empty, #res2:empty {
+    display: none;
+}
+
+/* PM conversation */
+#conversation {
+    margin-top: calc(16px * var(--sp));
+}
+
+#conversation div[id^="pm"] {
+    max-width: 85%;
+    margin: 0 0 calc(10px * var(--sp));
+}
+
+#conversation div[id^="pm"].mine {
+    margin-left: auto;
+}
+
+#conversation div[id^="pm"] .nerdz_message {
+    padding: calc(9px * var(--sp)) calc(13px * var(--sp));
+    background: var(--surface-2);
+    border-radius: 0;
+}
+
+#conversation div[id^="pm"].mine .nerdz_message {
+    background: var(--accent-soft);
+    border-radius: 0;
+}
+
+#conversation .pm-meta {
+    display: flex;
+    gap: calc(8px * var(--sp));
+    margin-bottom: calc(3px * var(--sp));
+    padding: 0 calc(4px * var(--sp));
+    font-size: .82em;
+}
+
+#conversation .pm-meta .nerdz_from {
+    margin: 0;
+}
+
+#conversation .pm-meta .nerdz_date {
+    margin-left: 0;
+}
+
+#convfrm .form-actions, .form-actions {
+    display: flex;
+    gap: calc(8px * var(--sp));
+    align-items: center;
+    margin-top: calc(8px * var(--sp));
+}
+
+.form-actions .spacer {
+    flex: 1;
+}
+
+/* ----------------------------------------------------------- footer */
+#footer_main {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .82em;
+}
+
+#footer_main .footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: calc(18px * var(--sp)) calc(16px * var(--sp)) calc(24px * var(--sp));
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(6px * var(--sp)) calc(18px * var(--sp));
+}
+
+#footer_main a {
+    color: var(--muted);
+}
+
+#footer_main a:hover {
+    color: var(--text);
+}
+
+#footer_main .spacer {
+    flex: 1;
+}
+
+/* the same links at the bottom of the home/search side menu: the footer
+   is out of reach there, behind the infinite scroll */
+.side-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(4px * var(--sp)) calc(12px * var(--sp));
+    margin-top: calc(22px * var(--sp));
+    padding: calc(12px * var(--sp)) calc(10px * var(--sp)) 0;
+    border-top: 1px solid var(--border);
+    font-size: .8em;
+}
+
+.side-footer a, .side-footer a:link, .side-footer a:visited {
+    color: var(--muted);
+}
+
+.side-footer a:hover {
+    color: var(--text);
+}
+
+/* the version and the commit that run (the footer's), on a line of their own */
+.side-footer .side-version {
+    flex-basis: 100%;
+}
+
+/* invitation to turn on browser notifications (metro.js), where the cookie notice goes */
+#notify-invite {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(10px * var(--sp)) calc(16px * var(--sp));
+    width: min(680px, calc(100% - 24px));
+    padding: calc(12px * var(--sp)) calc(16px * var(--sp));
+    transform: translateX(-50%);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+    font-size: 13px;
+}
+
+#notify-invite p {
+    flex: 1 1 280px;
+    margin: 0;
+}
+
+.notify-invite-actions {
+    display: flex;
+    gap: calc(8px * var(--sp));
+    margin-left: auto;
+}
+
+/* the cookie notice is emitted with inline styles by the core */
+#cookieChoiceInfo {
+    left: 50% !important;
+    bottom: 16px !important;
+    width: min(680px, calc(100% - 24px)) !important;
+    transform: translateX(-50%);
+    padding: calc(12px * var(--sp)) calc(16px * var(--sp)) !important;
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 0;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+    font-size: 13px !important;
+    text-align: left !important;
+}
+
+#cookieChoiceInfo a {
+    color: var(--link) !important;
+}
+
+#cookieChoiceInfo #cookieChoiceDismiss {
+    float: right;
+    padding: calc(2px * var(--sp)) calc(14px * var(--sp)) !important;
+    border-radius: 0;
+    background: var(--accent-fill) !important;
+    color: var(--on-accent) !important;
+    text-decoration: none !important;
+}
+
+/* modal from pgwmodal (preview, etc.) */
+#pgwModal .pm-body {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-radius: 0;
+}
+
+/* at.js dropdown */
+.atwho-view {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    margin-top: calc(18px * var(--sp));
+    min-width: 160px;
+    max-height: 240px;
+    overflow: auto;
+    z-index: 11110 !important;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+.atwho-view ul {
+    list-style: none;
+    margin: 0;
+    padding: calc(4px * var(--sp));
+}
+
+.atwho-view ul li {
+    display: block;
+    overflow: auto;
+    padding: calc(6px * var(--sp)) calc(10px * var(--sp));
+    border-radius: 0;
+    cursor: pointer;
+}
+
+.atwho-view .cur {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+}
+
+.atwho-view strong { color: var(--link); }
+.atwho-view .cur strong, .atwho-view .cur small { color: var(--on-accent); }
+.atwho-view small { color: var(--muted); font-weight: normal; }
+
+/* ------------------------------------------------------- responsive */
+@media (width <= 1100px) {
+    #main, #main.split {
+        grid-template-columns: 200px minmax(0, 1fr);
+        grid-template-areas:
+            "left center"
+            "left right";
+    }
+
+    #main.split {
+        grid-template-columns: 240px minmax(0, 1fr);
+        grid-template-areas:
+            "left center"
+            "right center";
+    }
+
+    #right_col {
+        display: none;
+    }
+
+    #main.split #right_col {
+        display: block;
+        grid-area: right;
+    }
+
+    #left_col.sticky {
+        position: static;
+        max-height: none;
+    }
+
+    .topbar-search {
+        max-width: 300px;
+    }
+
+    .iconbtn .label {
+        display: none;
+    }
+
+    /* the user menu keeps the icon only: the name stays for screen readers */
+    .usermenu-toggle .label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .usermenu-toggle svg {
+        display: block;
+    }
+}
+
+@media (width <= 760px) {
+    :root {
+        --topbar-h: 52px;
+    }
+
+    /* the drawer and the search field hang from the bar: it stays on top */
+    #site_title {
+        position: sticky;
+        top: 0;
+    }
+
+    #title_left a.brand {
+        padding: 0 calc(12px * var(--sp));
+        font-size: 22px;
+    }
+
+    .usermenu-toggle {
+        padding: 0 calc(12px * var(--sp));
+    }
+
+    .usermenu-panel {
+        position: fixed;
+        top: var(--topbar-h);
+        left: 0;
+        right: 0;
+        max-height: calc(100vh - var(--topbar-h));
+        overflow-y: auto;
+    }
+
+    body {
+        font-size: 15px;
+    }
+
+    .topbar-inner {
+        padding: 0 calc(8px * var(--sp)) 0 calc(12px * var(--sp));
+        gap: calc(4px * var(--sp));
+    }
+
+    /* the search box drops below the bar: no centring, the icons go right */
+    #title_left {
+        flex: none;
+        min-width: 0;
+    }
+
+    #title_right {
+        flex: 0 1 auto;
+        margin-left: auto;
+        min-width: 0;
+    }
+
+    #main, #main.split, #main.single, #main.wide {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "left" "center";
+        gap: calc(14px * var(--sp));
+        padding: calc(12px * var(--sp)) calc(10px * var(--sp)) calc(40px * var(--sp));
+    }
+
+    #main > #center_col {
+        grid-area: center;
+    }
+
+    /* the search field drops below the bar, shown by the search button */
+    .topbar-search {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-width: none;
+        padding: calc(8px * var(--sp)) calc(10px * var(--sp));
+        background: var(--bar);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .search-open .topbar-search {
+        display: block;
+    }
+
+    .search-toggle, .menu-toggle {
+        display: inline-flex;
+    }
+
+    /* home/search side menu becomes a drawer */
+    #left_col.drawer {
+        position: fixed;
+        top: var(--topbar-h);
+        bottom: 0;
+        left: 0;
+        z-index: 40;
+        width: min(300px, 86vw);
+        max-height: none;
+        padding: calc(14px * var(--sp)) calc(10px * var(--sp)) calc(30px * var(--sp));
+        overflow-y: auto;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        transform: translateX(-105%);
+        transition: transform .2s ease;
+    }
+
+    .drawer-open #left_col.drawer {
+        transform: none;
+        box-shadow: 0 0 0 100vmax rgb(0 0 0 / 35%);
+    }
+
+    #right_col.aside-secondary {
+        display: none !important;
+    }
+
+    /* profile/project: identity card on top, the rest behind "About" */
+    #main.split #left_col, #main.split #right_col {
+        position: static;
+        max-height: none;
+    }
+
+    #main.split #right_col {
+        display: none;
+        grid-area: auto;
+        grid-row: auto;
+    }
+
+    #main.split.show-extra #right_col {
+        display: block;
+        order: 2;
+    }
+
+    #main.split {
+        grid-template-areas: none;
+        display: flex;
+        flex-direction: column;
+
+        /* "start" (from the grid) would shrink the columns to their content */
+        align-items: stretch;
+    }
+
+    #main.split #left_col { order: 1; }
+    #main.split #center_col { order: 3; }
+
+    .profile-extra {
+        display: none;
+    }
+
+    .show-extra .profile-extra {
+        display: block;
+    }
+
+    .extra-toggle {
+        display: inline-flex;
+    }
+
+    .profile-card {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        column-gap: calc(14px * var(--sp));
+        align-items: center;
+        text-align: left;
+    }
+
+    .profile-card .avatar-xl {
+        grid-row: span 3;
+        width: 72px;
+        height: 72px;
+        margin: 0;
+    }
+
+    .profile-card .profile-actions, .profile-card .profile-stats {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+
+    #postlist > div[id^="post"] {
+        padding: calc(12px * var(--sp)) calc(12px * var(--sp)) calc(8px * var(--sp));
+        border-radius: 0;
+    }
+
+    .nerdz_date {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    /* under the author's name, not under the avatar */
+    .nerdz_from:has(> .post-avatar) .nerdz_date {
+        padding-left: 42px;
+    }
+
+    .nerdz_from {
+        margin-bottom: calc(6px * var(--sp));
+    }
+
+    .postmenu {
+        top: -34px;
+        right: -4px;
+    }
+
+    .nerdz_message > div:first-child:has(.postmenu), .news > div:first-child:has(.postmenu) {
+        padding-right: 0;
+    }
+
+    .follow-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: calc(4px * var(--sp));
+    }
+
+    .form-grid > label, .form-grid > .label {
+        margin-top: calc(8px * var(--sp));
+    }
+
+    /* logged out: the login form in the header opens from a button
+       (the login page shows its own form, e.g. for OAuth2 authorizations) */
+    #site_title #loginfrm {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: calc(12px * var(--sp));
+        background: var(--bar);
+        border-bottom: 1px solid var(--border);
+    }
+
+    #site_title.login-panel-open #loginfrm {
+        display: flex;
+    }
+
+    #loginfrm .login-fields {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #loginfrm .login-fields input {
+        width: 100%;
+    }
+
+    #loginfrm input[type="submit"] {
+        width: 100%;
+    }
+
+    #loginfrm .login-options {
+        justify-content: space-between;
+    }
+
+    .login-toggle {
+        display: inline-flex;
+    }
+
+    #notify_list {
+        right: 8px;
+        left: 8px;
+        width: auto;
+        max-width: none;
+    }
+
+    .page-head h1 {
+        font-size: 1.3rem;
+    }
+
+    #conversation div[id^="pm"] {
+        max-width: 92%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* --------------------------------------------------- faq & ajax forms */
+.faq .question {
+    margin: calc(22px * var(--sp)) 0 calc(6px * var(--sp));
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* the question links to itself, to share it: it reads as a heading */
+.faq .question a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.faq .question a:hover {
+    color: var(--link);
+}
+
+.faq .question:target a {
+    color: var(--link);
+}
+
+.faq .answer {
+    margin-bottom: calc(14px * var(--sp));
+    color: var(--text);
+}
+
+.notice-wrap {
+    max-width: 1240px;
+    margin: calc(20px * var(--sp)) auto 0;
+    padding: 0 calc(16px * var(--sp));
+}
+
+.register .intro h1 {
+    font-size: 2.2rem;
+    margin: 0 0 calc(8px * var(--sp));
+}
+
+.register .intro {
+    color: var(--muted);
+}
+
+.linkbtn, button.linkbtn {
+    min-height: 0;
+    padding: calc(4px * var(--sp)) calc(6px * var(--sp));
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-weight: 550;
+}
+
+button.linkbtn:hover {
+    background: none;
+    color: var(--text);
+}
+
+@media (width <= 400px) {
+    .topbar-inner {
+        padding: 0 calc(4px * var(--sp)) 0 calc(8px * var(--sp));
+        gap: 0;
+    }
+
+    .iconbtn, .iconbtn:link, .iconbtn:visited {
+        min-width: 34px;
+        padding: 0 calc(6px * var(--sp));
+    }
+
+    #title_left a.brand {
+        font-size: 17px;
+    }
+
+    /* no room for it: "Report a bug" is in the side menu (home/search) or the footer */
+    .bugbtn {
+        display: none !important;
+    }
+}
+
+.delete-confirm {
+    padding: calc(12px * var(--sp)) 0;
+    text-align: center;
+}
+
+.delete-confirm .form-actions {
+    justify-content: center;
+    margin-top: calc(10px * var(--sp));
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ------------------------------------------------------- settings forms */
+a.button:hover {
+    text-decoration: none;
+}
+
+button.danger, button[type="submit"].danger {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: var(--on-bad);
+}
+
+.form-grid .hint {
+    display: block;
+    margin-top: calc(4px * var(--sp));
+    color: var(--muted);
+    font-size: .82em;
+}
+
+.form-grid label.check {
+    display: flex;
+    gap: calc(8px * var(--sp));
+    align-items: center;
+    color: var(--text);
+    font-weight: 400;
+}
+
+.form-grid .stack {
+    display: grid;
+    gap: calc(8px * var(--sp));
+}
+
+.form-grid input[type="checkbox"], .form-grid input[type="radio"] {
+    width: auto;
+    min-height: 0;
+}
+
+.item-list {
+    margin: calc(8px * var(--sp)) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.item-list li {
+    display: flex;
+    gap: calc(12px * var(--sp));
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(10px * var(--sp)) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.item-list li:last-child {
+    border-bottom: 0;
+}
+
+#content .page-head {
+    display: flex;
+    gap: calc(16px * var(--sp));
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+#content .page-head p {
+    margin: 0;
+}
+
+/* MathJax's "Loading [MathJax]/..." progress box (the core loads MathJax on every page) */
+#MathJax_Message {
+    display: none;
+}
+
+/* --------------------------------------------------- the formatting guide */
+table.formatting { width: 100%; border-collapse: collapse; margin: 8px 0 16px; }
+table.formatting th, table.formatting td { border: 1px solid rgb(128 128 128 / 35%); padding: 6px 8px; text-align: left; vertical-align: top; }
+table.formatting td:first-child { width: 45%; }
+table.formatting pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* /user.media: the user's images and videos (N.media in the site's jclass.js manages one's own) */
+.media-tab { padding: 16px; }
+.media-head { font-size: 1.15em; margin: 0 0 12px; }
+#media-manager.media-dragging { outline: 2px dashed var(--accent); outline-offset: -6px; background: var(--accent-soft); }
+.media-drop { text-align: center; padding: 12px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.media-drop p { margin: 4px 0; }
+.media-status:empty { display: none; }
+.media-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.media-item { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--border); border-radius: 0; overflow: hidden; background: var(--surface); }
+.media-item.media-deleting { opacity: .5; pointer-events: none; }
+.media-thumb { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; background: var(--quote-bg); color: var(--muted); text-align: center; font-size: .85em; }
+.media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-state { padding: 8px; }
+.media-failed .media-state { color: var(--bad); }
+.media-badge { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 0; background: rgb(0 0 0 / 70%); color: #fff; font-size: .8em; }
+.media-meta { display: flex; flex-direction: column; padding: 0 8px; font-size: .8em; color: var(--muted); }
+.media-actions { display: flex; justify-content: space-between; padding: 0 8px 8px; font-size: .85em; }
+.media-actions .media-delete { color: var(--bad); }
+.media-more-wrap { text-align: center; margin: 16px 0 0; }

@@ -1,16 +1,16 @@
-
-<form id="convfrm">
-  <div class="row input-control text">
-    <input id="to" type="text" autofocus="autofocus" name="to" placeholder="{$to}"/>
-  </div>
-  <div class="row">
-    <div class="input-control textarea">
-      <textarea id="frmtxt" name="message" placeholder="{$message}"></textarea>
+<form id="convfrm" class="form-grid">
+    <label for="to">{$to}</label>
+    <input type="text" name="to" id="to" autocomplete="off" />
+    <label for="message">{$message}</label>
+    <textarea rows="6" name="message" id="message"></textarea>
+    <div class="full form-actions">
+        <a class="linkbtn" href="/formatting.php" target="_blank" rel="noopener">{$formatting}</a>
+        {if="!empty($media_b)"}
+        <button type="button" class="linkbtn media-upload" data-refto="#message">{$upload}</button>
+        {/if}
+        <span id="res"></span>
+        <span class="spacer"></span>
+        <button type="button" class="preview" data-refto="#message">{$preview}</button>
+        <input type="submit" value="{$send}" />
     </div>
-  </div>
-  <div class="row thin"><span style="float: right" class="span3">
-      <input type="submit" value="{$nerdz_it}" style="width: 45%;" class="place-right"/>
-      <input type="button" data-refto="#frmtxt" value="{$preview}" class="preview"/></span>
-    <div data-refto="frmtxt" class="tagpanel span9 no-margin"></div>
-  </div>
-</form><br/><br/>
+</form>

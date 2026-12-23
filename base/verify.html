@@ -1,0 +1,17 @@
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+            <h1>{$verify_your_email}</h1>
+            <p class="light">{$verifydescr_n}</p>
+            {if="$verifyid_n"}
+            <form id="verifyfrm" class="form-grid">
+                <input type="hidden" name="id" value="{$verifyid_n}" />
+                <input type="hidden" name="tok" value="{$verifytoken_n}" />
+                <span></span>
+                <div><input type="submit" value="{$verify_confirm}" /></div>
+            </form>
+            {/if}
+            <div class="error" id="error"></div>
+        </div>
+    </main>
+</div>

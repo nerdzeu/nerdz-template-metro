@@ -1,71 +1,60 @@
 {loop="list_a"}
-  <div id="post{$value.hpid_n}" data-hpid="{$value.hpid_n}" class="post">
-      <div class="nerdz_from">
-          <a class="board" href="/{$value.from4link_n}">{$value.from_n}</a>
-          {if="$value.fromid_n != $value.toid_n"}
-              <i class="icon-arrow-right small"></i><a class="board" href="/{$value.to4link_n}">{$value.to_n}</a>
-          {else}
-          :
-          {/if}
-          <div class="nerdz_date">
-            {$value.datetime_n}
-            <span class="thumbs" data-refto="{$value.hpid_n}">
-              &nbsp;|&nbsp;
-              <span class='thumbs-counter{if="$value.thumbs_n > 0"} pos{else}{if="$value.thumbs_n < 0"} neg{/if}{/if}'>{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</span>                  
-              &nbsp;
-              <i class='vote icon-thumbs-up{if="$value.uthumb_n == 1"} voted{/if}'></i>
-              <i class='vote icon-thumbs-down{if="$value.uthumb_n ==-1"} voted{/if}'></i>
+<div id="post{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if}" data-hpid="{$value.hpid_n}" data-type="{$value.type_n}">
+    <script>var lnk{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if} = "/{$value.to4link_n}{$value.pid_n}";</script>
+    <div class="nerdz_from">
+        {if="$value.news_b"}<a href="/{$value.to4link_n}">{$value.to_n}</a>{else}<a href="/{$value.from4link_n}" class="post-avatar" tabindex="-1" aria-hidden="true"><img src="{$value.fromgravatarurl_n}&amp;s=64#" alt="" class="avatar" width="32" height="32" loading="lazy" /></a><a href="/{$value.from4link_n}">{$value.from_n}</a>{if="$value.fromid_n != $value.toid_n"}<span class="arrow">→</span><a href="/{$value.to4link_n}">{$value.to_n}</a>{/if}{/if}
+        <div class="nerdz_date">
+            <span class="revisions">{if="$value.revisions_n > 0"}<span title="{$number_of_modifications}: {$value.revisions_n}" class="oldrev" data-refto="post{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if}" data-revisions="{$value.revisions_n}" data-hpid="{$value.hpid_n}">&#9664;</span>{/if}</span>
+            <time>{if="date('dmy',time()) != date('dmy', intval($value.timestamp_n))"}{$value.date_n}{else}{$value.time_n}{/if}</time>
+            <span class="thumbs">
+                <span class="sep">·</span>
+                <span class='thumbs-counter{if="$value.thumbs_n > 0"} nerdz_thumbsNumPos{else}{if="$value.thumbs_n < 0"} nerdz_thumbsNumNeg{/if}{/if}'>{if="$value.thumbs_n > 0"}+{/if}{$value.thumbs_n}</span>
+                <span class="nerdz_thumbs" data-refto="{$value.hpid_n}">
+                    <a class='vote up{if="$value.uthumb_n == 1"} voted{/if}' title="+1">&#9650;</a>
+                    <a class='vote down{if="$value.uthumb_n ==-1"} voted{/if}' title="-1">&#9660;</a>
+                </span>
             </span>
-          </div>
-      </div>
-      <div class='{if="!$value.news_b"}nerdz_message{else}news{/if}'>
-          <span class="nerdz_pid">
-              #{$value.pid_n}
-          </span>
-          <div>
-            {$value.message_n}
-          </div>
-          <div class="post_footer">
-              <a class="post" href="/{$value.to4link_n}{$value.pid_n}" class="link"><i class="icon-link"></i></a>&nbsp;&nbsp;
-              <i data-hpid="{$value.hpid_n}" class="showcomments icon-comments-4" title="{$comments}">{$value.postcomments_n}</i>
-
-              <i title="{$hide}" class="hide icon-cancel-2" data-postid="post{$value.hpid_n}"></i>
-              
-              {if="$value.canremovepost_b"}
-                  <i title="{$delete}" data-hpid="{$value.hpid_n}" data-refto="post{$value.hpid_n}" class="icon-remove delpost"></i>
-              {/if}
-              
-              {if="$value.caneditpost_b"}
-                  <i data-hpid="{$value.hpid_n}" data-refto="post{$value.hpid_n}" class="icon-pencil" title="{$edit}"></i>
-              {/if}
-
-              {if="$value.canshowlock_b"}
-                {if="$value.lock_b"}
-                  <i class="icon-locked" data-hpid="{$value.hpid_n}" title="{$recv_notify}"></i>
-                {else}
-                  <i class="icon-unlocked" data-hpid="{$value.hpid_n}" title="{$not_recv_notify}"></i>
-                {/if}
-              {/if}
-              
-              {if="$value.canshowlurk_b"}
-                {if="$value.lurk_b"}
-                    <i class="icon-eye-2" data-hpid="{$value.hpid_n}" title="Unlurk"></i>
-                  {else}
-                    <i class="icon-eye" data-hpid="{$value.hpid_n}" title="Lurk"></i>
-                  {/if}
-              {/if}
-              
-              {if="$value.canshowbookmark_b"}
-                {if="$value.bookmark_b"}
-                  <i class="icon-minus" data-hpid="{$value.hpid_n}" title="Unbookmark"></i>
-                {else}
-                  <i class="icon-plus" data-hpid="{$value.hpid_n}" title="Bookmark"></i>
-                {/if}
-              {/if}
-          </div>
-      </div>
-      <div>
-      <div id="commentlist{$value.hpid_n}" class="commentlist"></div>
+            {if="$value.language_n != $mylang_n"}<img src="{$flagdir_n}{$value.language_n}.png#" alt="{$value.language_n}" title="{$value.language_n}" width="18" height="12" />{/if}
+            <span class="{if="$value.canremovepost_b || $value.caneditpost_b || $value.canclosepost_b"}pid{/if}"><a href="/{$value.to4link_n}{$value.pid_n}" class="post_link"{if="$value.closed_b"} style="color:var(--bad)" title="{$closed_post}"{/if}>#{$value.pid_n}</a></span>
+        </div>
     </div>
-  </div>
+    <div class="{if="$value.news_b"}news{else}nerdz_message{/if}">
+        <div>
+            <div class="postmenu">
+            <ul class="topnav">
+                <li>
+                <a href="#" class="downarrow topright" aria-label="menu"></a>
+                <ul class="subnav">
+                    {if="$value.canremovepost_b"}<li><a class="delpost" data-hpid="{$value.hpid_n}" data-refto="post{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if}"><span class="rightarrow"></span>{$remove}</a></li>{/if}
+                    {if="$value.caneditpost_b"}<li><a class="edit" data-hpid="{$value.hpid_n}" data-refto="post{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if}"><span class="rightarrow"></span>{$edit}</a></li>{/if}
+                    {if="$value.canclosepost_b"}<li><a class="{if="$value.closed_b"}open{else}close{/if}" data-hpid="{$value.hpid_n}" data-refto="post{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if} .pid"><span class="rightarrow"></span>{if="$value.closed_b"}{$open}{else}{$close}{/if}</a></li>{/if}
+                    <li><a class="hide" data-postid="post{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if}"><span class="rightarrow"></span>{$hide}</a></li>
+                </ul>
+                </li>
+            </ul>
+            </div>
+            {$value.message_n}
+        </div>
+        <div class="post-actions">
+            <a class="showcomments" data-hpid="{$value.hpid_n}" data-refto="commentlist{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if}">{$comments} ({$value.postcomments_n})</a>
+            {if="$value.canshowlock_b"}{if="$value.lock_b"}<img class="imglocked" data-hpid="{$value.hpid_n}" src="images/lock.svg" alt="{$recv_notify}" title="{$recv_notify}" width="30" height="30" />{else}<img class="imgunlocked" data-hpid="{$value.hpid_n}" src="images/unlock.svg" alt="{$not_recv_notify}" title="{$not_recv_notify}" width="30" height="30" />{/if}{/if}
+            {if="$value.canshowlurk_b"}{if="$value.lurk_b"}<img class="unlurk" data-hpid="{$value.hpid_n}" src="images/unlurk.svg" alt="Unlurk" title="Unlurk" width="30" height="30" />{else}<img class="lurk" data-hpid="{$value.hpid_n}" src="images/lurk.svg" alt="Lurk" title="Lurk" width="30" height="30" />{/if}{/if}
+            {if="$value.canshowbookmark_b"}{if="$value.bookmark_b"}<img class="unbookmark" data-hpid="{$value.hpid_n}" src="images/unbookmark.svg" alt="Unbookmark" title="Unbookmark" width="30" height="30" />{else}<img class="bookmark" data-hpid="{$value.hpid_n}" src="images/bookmark.svg" alt="Bookmark" title="Bookmark" width="30" height="30" />{/if}{/if}
+        </div>
+    </div>
+    {if="!empty($value.matchedcomments_a)"}
+    <ul class="matched-comments" aria-label="{$matching_comments}">
+        {loop="value.matchedcomments_a"}
+        <li class="matched-comment">
+            <div class="nerdz_from">
+                <a href="/{$value.from4link_n}" class="post-avatar" tabindex="-1" aria-hidden="true"><img src="{$value.gravatarurl_n}&amp;s=64#" alt="" class="avatar" width="24" height="24" loading="lazy" /></a><a href="/{$value.from4link_n}">{$value.from_n}</a>
+                <span class="nerdz_date"><a href="{$value.link_n}" title="{$matching_comments}">{$value.date_n} {$value.time_n}</a></span>
+            </div>
+            <div class="nerdz_comments">{$value.message_n}</div>
+        </li>
+        {/loop}
+    </ul>
+    {/if}
+    <div id="commentlist{$value.hpid_n}{if="$value.type_n == 'project'"}p{/if}"></div>
+</div>
 {/loop}

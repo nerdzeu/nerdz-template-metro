@@ -1,9 +1,10 @@
-<hr />
-<div>{$guests_descr}</div>
-<hr />
-<form id="gufrm" data-tok="{$tok_n}" class="center">
-  <label for="public"> <input type="radio" name="check" id="public" value="public" {if="!$private_b"} checked {/if} /> {$public_profile}</label>
-  <label for="private"> <input type="radio" name="check" id="private"  value="private" {if="$private_b"} checked {/if} /> {$private_profile}</label>
-  <input type="submit" value="{$edit}" />
-  <div id="res"></div>
+<p class="light">{$guests_descr}</p>
+<form id="gufrm" class="form-grid" data-tok="{$tok_n}">
+    <span class="label">{$guests}</span>
+    <div class="stack">
+        <label class="check"><input type="radio" name="check" value="public"{if="!$private_b"} checked{/if} /> {$public_profile}</label>
+        <label class="check"><input type="radio" name="check" value="private"{if="$private_b"} checked{/if} /> {$private_profile}</label>
+    </div>
+    <span></span>
+    <div class="inline"><button type="submit">{$edit}</button><span id="res" class="small light" role="status"></span></div>
 </form>

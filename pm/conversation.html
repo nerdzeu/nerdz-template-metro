@@ -1,40 +1,28 @@
+{if="$needmorebtn_b"}
+<div class="comments-nav"><a href="#" class="more_btn" data-localization="{$more_msgs}" onclick="return false;">{$more_msgs}</a><span class="scroll_bottom_hidden" style="display: none"><span class="scroll_bottom_separator"> · </span><a href="#" class="scroll_bottom_btn" data-localization="{$back_to_the_bottom}" onclick="return false;">{$back_to_the_bottom}</a></span><span class="all_msgs_hidden"{if="!$needeverymsgbtn_b"} style="display: none"{/if}><span class="all_msgs_separator"> · </span><a href="#" class="all_msgs_btn" data-localization="{$every_msg}" onclick="return false;">{$every_msg}</a></span></div>
+{/if}
+{loop="list_a"}
+    <div id="pm{$value.pmid_n}" data-pmid="{$value.pmid_n}">
+        <div class="pm-meta">
+            <span class="nerdz_from"><a href="/{$value.from4link_n}" data-fromid="{$value.fromid_n}">{$value.from_n}</a></span>
+            <span class="nerdz_date"><time data-timestamp="{intval($value.timestamp_n)}">{if="date('dmy',time()) != date('dmy', intval($value.timestamp_n))"}{$value.date_n}{else}{$value.time_n}{/if}</time></span>
+        </div>
+        <div class="nerdz_message">{$value.message_n}</div>
+    </div>
+{/loop}
 {if="$showform_b"}
-<div id="pmlist">
-  {loop="list_a"}
-  <div data-pmid="{$value.pmid_n}" class="pm">
-    <div class='pm_{if="$value.fromid_n==$toid_n"}from{else}to{/if}'>
-      <a class="board" href="{$value.from4link_n}" data-fromid="{$value.fromid_n}">{$value.from_n}</a>
-      <span class="nerdz_date">
-        <time data-timestamp="{$value.timestamp_n}">{$value.datetime_n}</time>
-      </span>
-    </div>
-    <div class="nerdz_pm">{$value.message_n}</div>
-  </div>
-  {/loop}
-</div>
 <form id="convfrm">
-  <div class="row thin">
-    <input id="to" type="hidden" autofocus="autofocus" name="to" value="{$to_n}"/>
-    <div class="input-control textarea">
-      <textarea id="frmtxt" name="message" placeholder="{$message}"></textarea>
+    <input type="hidden" name="to" id="to" value="{$to_n}" />
+    <textarea autofocus rows="4" name="message" id="message" placeholder="{$message}…" aria-label="{$message}"></textarea>
+    <div class="form-actions">
+        <a class="linkbtn" href="/formatting.php" target="_blank" rel="noopener">{$formatting}</a>
+        {if="!empty($media_b)"}
+        <button type="button" class="linkbtn media-upload" data-refto="#message">{$upload}</button>
+        {/if}
+        <span id="res"></span>
+        <span class="spacer"></span>
+        <button type="button" class="preview" data-refto="#message">{$preview}</button>
+        <input type="submit" value="{$send}" />
     </div>
-  </div>
-  <div class="row thin"><span style="float: right" class="span3">
-      <input type="submit" value="{$nerdz_it}" style="width: 45%;" class="place-right"/>
-      <input type="button" data-refto="#frmtxt" value="{$preview}" class="preview"/></span>
-    <div data-refto="frmtxt" class="tagpanel span9 no-margin"></div>
-  </div>
 </form>
-{else} 
-  {loop="list_a"}
-  <div data-pmid="{$value.pmid_n}" class="pm">
-    <div class='pm_{if="$value.fromid_n==$toid_n"}from{else}to{/if}'>
-      <a class="board" href="{$value.from4link_n}" data-fromid="{$value.fromid_n}">{$value.from_n}</a>
-      <span class="nerdz_date">
-        <time data-timestamp="{$value.timestamp_n}">{$value.datetime_n}</time>
-      </span>
-    </div>
-    <div class="nerdz_pm">{$value.message_n}</div>
-  </div>
-  {/loop}
 {/if}

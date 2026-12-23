@@ -1,18 +1,14 @@
-
-<div id="main">
-  <aside id="left_col"></aside>
-  <article id="center_col">
-    <form id="tshare" onsubmit="$.Nerdz.profile.share(this); return false;">
-      <div class="input-control text">
-        <input type="text" placeholder="URL" name="url"/>
-        <button class="btn-clear"></button>
-      </div>
-      <div class="input-control textarea">
-        <textarea placeholder="{$comments}" name="comment"></textarea>
-      </div>
-      <input type="submit" value="{$nerdz_it}"/>
-      <div id="errore"></div>
-    </form>
-  </article>
-  <aside id="right_col"></aside>
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+            <form id="tshare" class="form-grid">
+                <label for="share-url">URL</label>
+                <input type="url" id="share-url" name="url" />
+                <label for="share-comment">{$comments}</label>
+                <textarea id="share-comment" name="comment" rows="5"></textarea>
+                <span></span>
+                <div class="inline"><input type="submit" value="{$nerdz_it}" /><span id="errore"></span></div>
+            </form>
+        </div>
+    </main>
 </div>

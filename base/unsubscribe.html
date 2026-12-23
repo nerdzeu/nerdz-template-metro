@@ -1,0 +1,17 @@
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+            <h1>{$unsubscribe_title}</h1>
+            <p class="light">{$unsubscribedescr_n}</p>
+            {if="$unsubscribeid_n"}
+            <form id="unsubscribefrm" class="form-grid">
+                <input type="hidden" name="id" value="{$unsubscribeid_n}" />
+                <input type="hidden" name="tok" value="{$unsubscribetoken_n}" />
+                <span></span>
+                <div><input type="submit" value="{$unsubscribe_confirm}" /></div>
+            </form>
+            {/if}
+            <div class="error" id="error" role="status"></div>
+        </div>
+    </main>
+</div>

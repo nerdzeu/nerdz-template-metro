@@ -1,0 +1,28 @@
+<div id="main" class="single">
+    <main id="center_col">
+        <div class="card">
+        {if="isset($error_n)"}
+            <div class="error">{$error_n}</div>
+        {else}
+            <h1>{$client_n}</h1>
+            <p class="light">{$description_n}</p>
+            <form action="{$authorizeurl_n}" method="GET">
+                <p><b>{$client_n}</b> {$would}:</p>
+                <ul class="chips">
+                    {loop="$scopes_a"}<li>{$value}</li>{/loop}
+                </ul>
+                <input type="hidden" name="client_id" value="{$clientid_n}" />
+                <input type="hidden" name="redirect_uri" value="{$redirecturi_n}" />
+                <input type="hidden" name="response_type" value="{$responsetype_n}" />
+                <input type="hidden" name="scope" value="{$scope_n}" />
+                <input type="hidden" name="state" value="{$state_n}" />
+                <input type="hidden" name="authorized" value="{$authorized_n}" />
+                <input type="hidden" name="authorized_code" value="{$authorizedcode_n}" />
+                {if="$codechallenge_n"}<input type="hidden" name="code_challenge" value="{$codechallenge_n}" />
+                <input type="hidden" name="code_challenge_method" value="{$codechallengemethod_n}" />{/if}
+                <div class="form-actions"><a class="button secondary" href="{$denyurl_n}">{$cancel}</a> <button type="submit">OK</button></div>
+            </form>
+        {/if}
+        </div>
+    </main>
+</div>
